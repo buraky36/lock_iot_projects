@@ -121,6 +121,8 @@ typedef struct {
   int64_t last_disconnect_ms;
   uint32_t reconnect_backoff_sec; // 5s -> 10s -> 20s -> 40s -> 60s
   int64_t next_reconnect_ms;
+  int64_t last_activity_ms;
+  uint32_t idle_timeout_ms;
 } peer_ctx_t;
 
 static peer_ctx_t s_peers[BLE_MAX_PEERS];
@@ -137,6 +139,10 @@ static void ble_execute_device_unclaim(peer_ctx_t *peer, const ble_lock_cmd_t *c
 static void ble_execute_key_rotate(peer_ctx_t *peer, const ble_lock_cmd_t *cmd);
 static void ble_execute_sub_ota(peer_ctx_t *peer, const ble_lock_cmd_t *cmd);
 static void ble_execute_get_fw_info(peer_ctx_t *peer, const ble_lock_cmd_t *cmd);
+static esp_err_t ble_send_encrypted_frame(peer_ctx_t *peer, uint8_t cmd_code, bool is_request,
+                                          const uint8_t *plaintext, uint16_t pt_len,
+                                          uint8_t *work_buf, uint16_t work_buf_size,
+                                          uint32_t resp_timeout_ms, ble_frame_t *out_resp);
 
 static peer_ctx_t *peer_find_by_handle(uint16_t conn_handle) {
   if (conn_handle == BLE_HS_CONN_HANDLE_NONE) return NULL;
@@ -216,6 +222,8 @@ static void peer_reset_state(peer_ctx_t *peer) {
   memset(peer->conn_nonce, 0, sizeof(peer->conn_nonce));
   memset(peer->session_key, 0, sizeof(peer->session_key));
   peer->last_remote_seq = 0;
+  peer->last_activity_ms = 0;
+  peer->idle_timeout_ms = 0;
 }
 
 static int ble_on_cmd_write(uint16_t conn_handle,
@@ -547,27 +555,7 @@ static int ble_gap_event(struct ble_gap_event *event, void *arg) {
       break;
     }
 
-    // Check if this Onloi beacon is a claimed subdevice in NVS (Section 7 Persistent Telemetry)
-    if (subkey_is_claimed(report.mac)) {
-      peer_ctx_t *peer = peer_find_by_mac(report.mac);
-      int64_t now_ms = esp_timer_get_time() / 1000;
-      if (peer == NULL || peer->state == PEER_STATE_DISCONNECTED) {
-        if (peer == NULL || now_ms >= peer->next_reconnect_ms) {
-          ESP_LOGI(TAG, "[AUTO-RECONNECT] Claimed sub-device " MACSTR " detected in scan, scheduling telemetry connection",
-                   MAC2STR(report.mac));
-          ble_lock_cmd_t auto_cmd;
-          memset(&auto_cmd, 0, sizeof(auto_cmd));
-          auto_cmd.op_type = BLE_OP_AUTO_CONNECT;
-          memcpy(auto_cmd.mac, report.mac, BLE_MAC_LEN);
-          auto_cmd.addr_type = report.addr_type;
-          if (ble_cmd_queue != NULL) {
-            xQueueSend(ble_cmd_queue, &auto_cmd, 0);
-          }
-        }
-      }
-    }
-
-    // Throttle scan reporting to MQTT
+    // Throttle scan reporting to MQTT (On-Demand BLE: do not auto-connect 24/7)
     int64_t now_ms = esp_timer_get_time() / 1000;
     if (should_throttle_scan_report(report.mac, now_ms)) {
       break;
@@ -667,12 +655,7 @@ static int ble_gap_event(struct ble_gap_event *event, void *arg) {
 
     // 3. Notify Relay to MQTT for ALL notifications (Section 7.2 + Uplink Codec)
     if (peer->state == PEER_STATE_AUTHENTICATED) {
-      if (len >= 19 && peer->rx_notify_buf[2] == BLE_MSG_TYPE_EVENT &&
-          (peer->rx_notify_buf[3] == BLE_CMD_FIRMWARE_STATUS ||
-           peer->rx_notify_buf[3] == BLE_CMD_FIRMWARE_INFO)) {
-        mqtt_manager_publish_proto_event(peer->rx_notify_buf, peer->rx_notify_len);
-      }
-
+      peer->last_activity_ms = esp_timer_get_time() / 1000;
       mqtt_notify_relay_t relay;
       memset(&relay, 0, sizeof(relay));
       memcpy(relay.mac, peer->mac, 6);
@@ -694,6 +677,8 @@ static int ble_gap_event(struct ble_gap_event *event, void *arg) {
       if (ble_frame_parse(peer->rx_notify_buf, peer->rx_notify_len, &rx_frame)) {
         relay.cmd_code = rx_frame.cmd;
         relay.has_cmd = true;
+        relay.seq = rx_frame.seq;
+        relay.has_seq = true;
         if ((rx_frame.type == BLE_MSG_TYPE_RESP || rx_frame.type == BLE_MSG_TYPE_EVENT) &&
             rx_frame.cmd != BLE_CMD_SESSION_INIT && rx_frame.cmd != BLE_CMD_KEX_INIT &&
             rx_frame.len >= CRYPTO_AES_TAG_SIZE) {
@@ -705,14 +690,41 @@ static int ble_gap_event(struct ble_gap_event *event, void *arg) {
             const uint8_t *ct = rx_frame.payload;
             const uint8_t *tag = rx_frame.payload + pt_len;
             uint8_t *pt_out = dec_frame_buf + 17;
-            if (crypto_aes_gcm_decrypt(peer->session_key, iv, ct, pt_len, NULL, 0, tag, pt_out)) {
+            uint8_t dummy = 0;
+            uint8_t *dec_dst = (pt_len > 0) ? pt_out : &dummy;
+            if (crypto_aes_gcm_decrypt(peer->session_key, iv, ct, pt_len, NULL, 0, tag, dec_dst)) {
               uint16_t dec_len = ble_frame_build_with_type(
                   rx_frame.type, rx_frame.cmd, rx_frame.seq, rx_frame.status,
-                  rx_frame.timestamp, pt_out, pt_len, dec_frame_buf);
+                  rx_frame.timestamp, (pt_len > 0) ? pt_out : NULL, pt_len, dec_frame_buf);
               relay.dec_frame_data = dec_frame_buf;
               relay.dec_frame_len = dec_len;
             }
           }
+        }
+      }
+
+      if (len >= 19 && peer->rx_notify_buf[2] == BLE_MSG_TYPE_EVENT &&
+          (peer->rx_notify_buf[3] == BLE_CMD_FIRMWARE_STATUS ||
+           peer->rx_notify_buf[3] == BLE_CMD_FIRMWARE_INFO)) {
+        if (relay.dec_frame_data != NULL && relay.dec_frame_len > 0) {
+          mqtt_manager_publish_proto_event(relay.dec_frame_data, relay.dec_frame_len);
+        } else {
+          mqtt_manager_publish_proto_event(peer->rx_notify_buf, peer->rx_notify_len);
+        }
+      }
+
+      if (relay.dec_frame_data != NULL && relay.dec_frame_len > 0) {
+        if (relay.has_cmd) {
+          if (relay.cmd_code == BLE_CMD_NFC_ENROLLED || relay.cmd_code == BLE_CMD_FP_ENROLLED) {
+            peer->idle_timeout_ms = 10000;
+          } else if (relay.cmd_code == BLE_CMD_FP_SCAN_STEP ||
+                     relay.cmd_code == BLE_CMD_FP_ENROLL_READY ||
+                     relay.cmd_code == BLE_CMD_NFC_ENROLL_READY) {
+            peer->idle_timeout_ms = 65000;
+          }
+        }
+        if (peer->device_id[0] != '\0') {
+          mqtt_manager_publish_sub_proto_event(peer->device_id, relay.dec_frame_data, relay.dec_frame_len);
         }
       }
 
@@ -1190,8 +1202,8 @@ static void ble_execute_device_claim(peer_ctx_t *peer, const ble_lock_cmd_t *cmd
   }
 
   uint8_t kex_req_payload[33];
-  kex_req_payload[0] = 0x01; // Role: Gateway
-  memcpy(&kex_req_payload[1], gw_pub, CRYPTO_X25519_KEY_SIZE);
+  memcpy(&kex_req_payload[0], gw_pub, CRYPTO_X25519_KEY_SIZE);
+  kex_req_payload[32] = 0x01; // Role: Gateway (0x01) per Section 2.3 & 3.4
 
   uint8_t tx_buf[128];
   uint16_t tx_len = ble_frame_build_req(BLE_CMD_KEX_INIT, 1, kex_req_payload,
@@ -1344,12 +1356,6 @@ static void ble_execute_device_claim(peer_ctx_t *peer, const ble_lock_cmd_t *cmd
 
   ESP_LOGI(TAG, "Saved new localKey to NVS subkey store BEFORE publishing claim ack.");
 
-  // Keep connection open and authenticated
-  peer->state = PEER_STATE_AUTHENTICATED;
-  peer->last_remote_seq = deliver_resp.seq;
-  strncpy(peer->device_id, lock_device_id, sizeof(peer->device_id) - 1);
-  memcpy(peer->session_key, claim_session_key, 32);
-
   // STEP 5: Publish claim ack
   char local_key_b64[64] = {0};
   size_t b64_len = 0;
@@ -1362,6 +1368,13 @@ static void ble_execute_device_claim(peer_ctx_t *peer, const ble_lock_cmd_t *cmd
 
   mqtt_manager_publish_claim_ack(cmd->request_id, mac_str, lock_device_id,
                                  lock_device_code, local_key_b64, 1, "ok", NULL);
+
+  // Transition cleanly to a real SESSION_INIT (0x70) session with fresh connNonce & sessionKey
+  peer->state = PEER_STATE_UNAUTHENTICATED;
+  strncpy(peer->device_id, lock_device_id, sizeof(peer->device_id) - 1);
+  if (ble_execute_session_init(peer, &entry) != ESP_OK) {
+    ESP_LOGW(TAG, "Post-claim SESSION_INIT failed; will establish on next command/reconnect.");
+  }
 }
 
 // Sub-Device Soft Unclaim (0x73) (Section 10 Step 2, Section 11.6)
@@ -1388,52 +1401,18 @@ static void ble_execute_device_unclaim(peer_ctx_t *peer, const ble_lock_cmd_t *c
     }
   }
 
-  // Encrypt UNCLAIM (0x73) under sessionKey:
-  // reason: 0x01 (user request)
-  uint8_t iv[12];
-  crypto_generate_random(iv, 12);
-  uint8_t reason = 0x01;
-  uint8_t ciphertext[1];
-  uint8_t tag[16];
-
-  if (!crypto_aes_gcm_encrypt(peer->session_key, iv, &reason, 1, NULL, 0, ciphertext, tag)) {
-    ESP_LOGE(TAG, "Failed to encrypt UNCLAIM payload");
-    mqtt_manager_publish_unclaim_ack(cmd->request_id, cmd->target_device_id, "error", "Encrypt failed");
-    return;
-  }
-
-  uint8_t unclaim_payload[29];
-  memcpy(unclaim_payload, iv, 12);
-  unclaim_payload[12] = ciphertext[0];
-  memcpy(unclaim_payload + 13, tag, 16);
-
-  uint8_t tx_buf[64];
-  uint16_t seq = ++peer->local_seq;
-  uint16_t tx_len = ble_frame_build_req(BLE_CMD_UNCLAIM, seq, unclaim_payload,
-                                        sizeof(unclaim_payload), tx_buf);
-
-  peer->write_done = false;
-  while (xSemaphoreTake(peer->write_sem, 0) == pdTRUE) {}
-  while (xSemaphoreTake(peer->notify_sem, 0) == pdTRUE) {}
-
-  int rc = ble_gattc_write_flat(peer->conn_handle, peer->rx_val_handle,
-                                tx_buf, tx_len, ble_on_cmd_write, NULL);
-  if (rc != 0 || xSemaphoreTake(peer->write_sem, pdMS_TO_TICKS(4000)) != pdTRUE || !peer->write_done) {
-    ESP_LOGE(TAG, "Failed to write UNCLAIM frame");
-    mqtt_manager_publish_unclaim_ack(cmd->request_id, cmd->target_device_id, "error", "Write failed");
-    return;
-  }
-
-  if (xSemaphoreTake(peer->notify_sem, pdMS_TO_TICKS(5000)) != pdTRUE) {
-    ESP_LOGE(TAG, "Timeout waiting for UNCLAIM RESPONSE");
+  // Encrypt UNCLAIM (0x73) under sessionKey (Section 11.5: ciphertext[1] || tag[16], nonce = connNonce XOR BE64(seq))
+  uint8_t reason = 0x01; // 0x01 = user request
+  uint8_t work_buf[128];
+  ble_frame_t resp;
+  esp_err_t err = ble_send_encrypted_frame(peer, BLE_CMD_UNCLAIM, true, &reason, 1,
+                                           work_buf, sizeof(work_buf), 5000, &resp);
+  if (err == ESP_ERR_TIMEOUT) {
+    ESP_LOGE(TAG, "Timeout or write failure during UNCLAIM");
     mqtt_manager_publish_unclaim_ack(cmd->request_id, cmd->target_device_id, "error", "Timeout");
     return;
-  }
-
-  ble_frame_t resp;
-  if (!ble_frame_parse(peer->rx_notify_buf, peer->rx_notify_len, &resp) ||
-      resp.cmd != BLE_CMD_UNCLAIM || resp.status != BLE_STATUS_OK) {
-    ESP_LOGE(TAG, "UNCLAIM rejected by device (status 0x%02X)", resp.status);
+  } else if (err != ESP_OK || resp.cmd != BLE_CMD_UNCLAIM || resp.status != BLE_STATUS_OK) {
+    ESP_LOGE(TAG, "UNCLAIM rejected or failed (err=%d, status=0x%02X)", err, (err == ESP_OK) ? resp.status : 0xFF);
     mqtt_manager_publish_unclaim_ack(cmd->request_id, cmd->target_device_id, "error", "Device rejected");
     return;
   }
@@ -1623,6 +1602,24 @@ static esp_err_t ble_send_encrypted_frame(peer_ctx_t *peer, uint8_t cmd_code, bo
   if (out_resp != NULL) {
     if (!ble_frame_parse(peer->rx_notify_buf, peer->rx_notify_len, out_resp)) {
       return ESP_ERR_INVALID_RESPONSE;
+    }
+    if (out_resp->cmd != BLE_CMD_SESSION_INIT && out_resp->cmd != BLE_CMD_KEX_INIT &&
+        out_resp->len >= CRYPTO_AES_TAG_SIZE) {
+      uint16_t pt_len = out_resp->len - CRYPTO_AES_TAG_SIZE;
+      if (pt_len <= 512) {
+        uint8_t dec_iv[CRYPTO_AES_IV_SIZE];
+        build_session_gcm_nonce(peer->conn_nonce, out_resp->seq, dec_iv);
+        uint8_t dec_tmp[512];
+        uint8_t dummy = 0;
+        uint8_t *dst = (pt_len > 0) ? dec_tmp : &dummy;
+        if (crypto_aes_gcm_decrypt(peer->session_key, dec_iv, out_resp->payload, pt_len,
+                                   NULL, 0, out_resp->payload + pt_len, dst)) {
+          if (pt_len > 0) {
+            memcpy(out_resp->payload, dec_tmp, pt_len);
+          }
+          out_resp->len = pt_len;
+        }
+      }
     }
   }
   return ESP_OK;
@@ -1856,9 +1853,15 @@ static void ble_execute_get_fw_info(peer_ctx_t *peer, const ble_lock_cmd_t *cmd)
   if (key_err != ESP_OK && strlen(cmd->target_device_id) > 0) {
     key_err = subkey_get_by_device_id(cmd->target_device_id, &subkey);
   }
+  if (key_err != ESP_OK && strlen(cmd->target_device_id) > 0) {
+    ESP_LOGW(TAG, "GET_FIRMWARE_INFO: subkey missing for '%s', requesting from server...", cmd->target_device_id);
+    if (mqtt_manager_request_subkey(cmd->target_device_id, 4000) == ESP_OK) {
+      key_err = subkey_get_by_device_id(cmd->target_device_id, &subkey);
+    }
+  }
   if (key_err != ESP_OK) {
     mqtt_manager_publish_firmware_status(cmd->sub_ota.ota_request_id, cmd->sub_ota.firmware_target,
-                                         FW_STATE_FAILED, 0, BLE_STATUS_SUB_NOT_FOUND, 0, 0);
+                                         FW_STATE_FAILED, 0, OTA_ERR_SUB_NOT_FOUND, 0, 0);
     return;
   }
 
@@ -1876,28 +1879,26 @@ static void ble_execute_get_fw_info(peer_ctx_t *peer, const ble_lock_cmd_t *cmd)
   pl[4] = cmd->sub_ota.firmware_target;
   strncpy((char *)(pl + 5), subkey.device_id, 16);
 
-  uint8_t tx_buf[64];
-  uint16_t seq = ++peer->local_seq;
-  uint16_t tx_len = ble_frame_build_req(BLE_CMD_GET_FIRMWARE_INFO, seq, pl, sizeof(pl), tx_buf);
-
-  peer->write_done = false;
-  while (xSemaphoreTake(peer->write_sem, 0) == pdTRUE) {}
-  while (xSemaphoreTake(peer->notify_sem, 0) == pdTRUE) {}
-
-  int rc = ble_gattc_write_flat(peer->conn_handle, peer->rx_val_handle,
-                                tx_buf, tx_len, ble_on_cmd_write, NULL);
-  if (rc != 0 || xSemaphoreTake(peer->write_sem, pdMS_TO_TICKS(4000)) != pdTRUE || !peer->write_done) {
+  uint8_t work_buf[160];
+  ble_frame_t resp;
+  esp_err_t err = ble_send_encrypted_frame(peer, BLE_CMD_GET_FIRMWARE_INFO, true, pl, sizeof(pl),
+                                           work_buf, sizeof(work_buf), 5000, &resp);
+  if (err != ESP_OK) {
     mqtt_manager_publish_firmware_status(cmd->sub_ota.ota_request_id, cmd->sub_ota.firmware_target,
                                          FW_STATE_FAILED, 0, BLE_STATUS_TIMEOUT, 0, 0);
     return;
   }
-
-  if (xSemaphoreTake(peer->notify_sem, pdMS_TO_TICKS(5000)) == pdTRUE) {
-    ble_frame_t resp;
-    if (ble_frame_parse(peer->rx_notify_buf, peer->rx_notify_len, &resp) &&
-        resp.cmd == BLE_CMD_FIRMWARE_INFO) {
-      mqtt_manager_publish_proto_event(peer->rx_notify_buf, peer->rx_notify_len);
+  if (resp.cmd == BLE_CMD_FIRMWARE_INFO) {
+    if (resp.type != BLE_MSG_TYPE_EVENT) {
+      // If sub-device replied with RESPONSE (0x02) instead of EVENT (0x03), also forward decrypted frame to proto_event
+      uint8_t ev_buf[256];
+      if (resp.len <= sizeof(ev_buf) - 19) {
+        uint16_t ev_len = ble_frame_build_with_type(resp.type, resp.cmd, resp.seq, resp.status,
+                                                    resp.timestamp, resp.payload, resp.len, ev_buf);
+        mqtt_manager_publish_proto_event(ev_buf, ev_len);
+      }
     }
+    ESP_LOGI(TAG, "GET_FIRMWARE_INFO (0x5C) completed for sub-device '%s'", subkey.device_id);
   }
 }
 
@@ -1909,6 +1910,36 @@ static void ble_cmd_listener_task(void *pvParameters) {
 
   while (1) {
     if (xQueueReceive(ble_cmd_queue, &cmd, pdMS_TO_TICKS(1000)) == pdTRUE) {
+      bool mac_zero = (cmd.mac[0] == 0 && cmd.mac[1] == 0 && cmd.mac[2] == 0 &&
+                       cmd.mac[3] == 0 && cmd.mac[4] == 0 && cmd.mac[5] == 0);
+      if (mac_zero && strlen(cmd.target_device_id) > 0) {
+        subkey_entry_t sk_res;
+        esp_err_t k_err = subkey_get_by_device_id(cmd.target_device_id, &sk_res);
+        if (k_err != ESP_OK) {
+          ESP_LOGI(TAG, "MAC/subkey for '%s' missing in NVS, requesting via /subkey_request...", cmd.target_device_id);
+          if (mqtt_manager_request_subkey(cmd.target_device_id, 4000) == ESP_OK) {
+            k_err = subkey_get_by_device_id(cmd.target_device_id, &sk_res);
+          }
+        }
+        if (k_err == ESP_OK) {
+          memcpy(cmd.mac, sk_res.mac, 6);
+          cmd.addr_type = sk_res.addr_type;
+          mac_zero = (cmd.mac[0] == 0 && cmd.mac[1] == 0 && cmd.mac[2] == 0 &&
+                      cmd.mac[3] == 0 && cmd.mac[4] == 0 && cmd.mac[5] == 0);
+        }
+        if (mac_zero) {
+          ESP_LOGE(TAG, "Cannot resolve MAC for targetDeviceId '%s'", cmd.target_device_id);
+          if (cmd.op_type == BLE_OP_SUB_OTA || cmd.op_type == BLE_OP_GET_FW_INFO) {
+            if (cmd.op_type == BLE_OP_SUB_OTA) ota_manager_set_sub_ota_active(false);
+            mqtt_manager_publish_firmware_status(cmd.sub_ota.ota_request_id, cmd.sub_ota.firmware_target,
+                                                 FW_STATE_FAILED, 0, OTA_ERR_SUB_NOT_FOUND, 0, 0);
+          } else if (cmd.op_type == BLE_OP_PASSTHROUGH_CMD) {
+            mqtt_manager_publish_command_ack(cmd.request_id, cmd.target_device_id, cmd.mac, "error", "key_not_found");
+          }
+          continue;
+        }
+      }
+
       ESP_LOGI(TAG, "Processing operation %d for MAC " MACSTR ", ReqID: %s, target: %s",
                cmd.op_type, MAC2STR(cmd.mac), cmd.request_id, cmd.target_device_id);
 
@@ -1973,11 +2004,23 @@ static void ble_cmd_listener_task(void *pvParameters) {
           } else if (cmd.op_type == BLE_OP_KEY_ROTATE) {
             mqtt_manager_publish_keyrot_ack(cmd.request_id, cmd.target_device_id, NULL, 0, "error", "BLE Connect failed");
           } else if (cmd.op_type == BLE_OP_SUB_OTA || cmd.op_type == BLE_OP_GET_FW_INFO) {
+            if (cmd.op_type == BLE_OP_SUB_OTA) {
+              ota_manager_set_sub_ota_active(false);
+            }
             mqtt_manager_publish_firmware_status(cmd.sub_ota.ota_request_id, cmd.sub_ota.firmware_target,
                                                  FW_STATE_FAILED, 0, BLE_STATUS_TIMEOUT, 0, 0);
           }
           continue;
         }
+      }
+
+      peer->last_activity_ms = esp_timer_get_time() / 1000;
+      if (cmd.op_type == BLE_OP_PASSTHROUGH_CMD && cmd.cmd_len >= 19 &&
+          cmd.cmd_data[0] == BLE_FRAME_SOF &&
+          (cmd.cmd_data[3] == BLE_CMD_NFC_ENROLL_START || cmd.cmd_data[3] == BLE_CMD_FP_ENROLL_START)) {
+        peer->idle_timeout_ms = 65000;
+      } else {
+        peer->idle_timeout_ms = 15000;
       }
 
       // Dispatch operation
@@ -1996,29 +2039,28 @@ static void ble_cmd_listener_task(void *pvParameters) {
         ble_execute_key_rotate(peer, &cmd);
       } else if (cmd.op_type == BLE_OP_SUB_OTA) {
         ble_execute_sub_ota(peer, &cmd);
+        ota_manager_set_sub_ota_active(false);
       } else if (cmd.op_type == BLE_OP_GET_FW_INFO) {
         ble_execute_get_fw_info(peer, &cmd);
       }
 
-      // Keep connection open for telemetry (Do not disconnect!)
+      if (peer->state != PEER_STATE_DISCONNECTED) {
+        peer->last_activity_ms = esp_timer_get_time() / 1000;
+      }
     } else {
-      // Idle cycle: check if any claimed device in NVS can be auto-connected
-      subkey_entry_t all_subkeys[SUBKEY_MAX_DEVICES];
-      size_t count = 0;
-      if (subkey_get_all(all_subkeys, SUBKEY_MAX_DEVICES, &count) == ESP_OK && count > 0) {
-        int64_t now_ms = esp_timer_get_time() / 1000;
-        for (size_t i = 0; i < count; i++) {
-          peer_ctx_t *peer = peer_find_by_mac(all_subkeys[i].mac);
-          if (peer == NULL) {
-            peer = peer_alloc_slot(all_subkeys[i].mac, all_subkeys[i].addr_type);
-          }
-          if (peer != NULL && peer->state == PEER_STATE_DISCONNECTED && now_ms >= peer->next_reconnect_ms) {
-            strncpy(peer->device_id, all_subkeys[i].device_id, sizeof(peer->device_id) - 1);
-            if (ble_connect_to_peer(peer) == ESP_OK) {
-              ble_execute_session_init(peer, &all_subkeys[i]);
-            }
-            break;
-          }
+      // On-Demand BLE: release idle connections so user's mobile phone can connect directly
+      int64_t now_ms = esp_timer_get_time() / 1000;
+      for (int i = 0; i < BLE_MAX_PEERS; i++) {
+        if (s_peers[i].state != PEER_STATE_DISCONNECTED &&
+            s_peers[i].conn_handle != BLE_HS_CONN_HANDLE_NONE &&
+            !s_peers[i].has_active_cmd &&
+            !ota_manager_is_running() &&
+            s_peers[i].idle_timeout_ms > 0 &&
+            (now_ms - s_peers[i].last_activity_ms) >= (int64_t)s_peers[i].idle_timeout_ms) {
+          ESP_LOGI(TAG, "[IDLE-DISCONNECT] Releasing BLE peer " MACSTR " (dev='%s', idle >= %lu ms)",
+                   MAC2STR(s_peers[i].mac), s_peers[i].device_id, (unsigned long)s_peers[i].idle_timeout_ms);
+          s_peers[i].idle_timeout_ms = 0;
+          ble_gap_terminate(s_peers[i].conn_handle, BLE_ERR_REM_USER_CONN_TERM);
         }
       }
     }

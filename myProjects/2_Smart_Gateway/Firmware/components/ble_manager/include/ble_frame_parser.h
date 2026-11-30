@@ -11,8 +11,16 @@
 #define BLE_MSG_TYPE_RESP   0x02 // RESPONSE: Device -> Client
 #define BLE_MSG_TYPE_EVENT  0x03 // EVENT: Device -> Client (unsolicited notify)
 #define BLE_MSG_TYPE_CMD    0x04 // COMMAND: Server/App -> Device
+#define BLE_MSG_TYPE_ACK    0x05 // ACK: Device -> Server command acknowledgment
 
-// Protocol CMD codes (v2.19 Catalog + GW v1.3 + Sub-device OTA)
+// Onboarding & Cloud Config
+#define BLE_CMD_HANDSHAKE            0x01
+#define BLE_CMD_GET_SSIDS            0x03
+#define BLE_CMD_CONNECT_WIFI         0x04
+#define BLE_CMD_ACK                  0x05 // ACK frame CMD code (Section 10/11)
+#define BLE_CMD_SET_CLOUD_CONFIG     0x06
+
+// Protocol CMD codes (v2.19/v2.20 Catalog + GW v1.4 + Sub-device OTA)
 // Access & Status Events
 #define BLE_CMD_LOCK_OPENED          0x10
 #define BLE_CMD_PIN_ENTERED          0x12
@@ -33,17 +41,22 @@
 #define BLE_CMD_FP_ENROLL_START      0x46
 
 // Telemetry & Sync
+#define BLE_CMD_SESSION_START        0x30
 #define BLE_CMD_BATTERY_REPORT       0x32
 #define BLE_CMD_TIME_SYNC            0x33
+#define BLE_CMD_REGISTRATION         0x34
 #define BLE_CMD_OFFLINE_LOG_BATCH    0x35
 
 // Control & Management Commands
 #define BLE_CMD_REMOTE_OPEN          0x40
 #define BLE_CMD_REMOTE_CLOSE         0x4C
 #define BLE_CMD_FACTORY_RESET        0x50
+#define BLE_CMD_WIFI_RESET           0x58
+#define BLE_CMD_SERVER_DISCONNECT    0x59
 #define BLE_CMD_LOCAL_FACTORY_RESET  0x61
 
 // OTA & Firmware Info
+#define BLE_CMD_FIRMWARE_UPDATE_REQUEST 0x38 // FIRMWARE_UPDATE_REQUEST (Device -> Server)
 #define BLE_CMD_FIRMWARE_STATUS      0x39 // FIRMWARE_STATUS: OTA progress/result EVENT
 #define BLE_CMD_FIRMWARE_INFO        0x3A // FIRMWARE_INFO: Version info EVENT
 #define BLE_CMD_FIRMWARE_UPDATE      0x53 // FIRMWARE_UPDATE: Server->GW/Device OTA command
@@ -98,6 +111,26 @@
 #define BLE_STATUS_SUB_ADDR_REQUIRED    0x10
 #define BLE_STATUS_SUB_NOT_FOUND        0x11
 #define BLE_STATUS_DOWNLOAD_FAILED      0x12
+
+// Firmware OTA Error codes (Protocol v2.20 Section 47 / Access Control Reference)
+#define OTA_ERR_NONE                    0x00
+#define OTA_ERR_DOWNLOAD_FAILED         0x01
+#define OTA_ERR_CHECKSUM_MISMATCH       0x02
+#define OTA_ERR_SIGNATURE_INVALID       0x03
+#define OTA_ERR_INSUFFICIENT_SPACE      0x04
+#define OTA_ERR_FLASH_WRITE_FAILED      0x05
+#define OTA_ERR_PRODUCT_MISMATCH        0x06
+#define OTA_ERR_HW_REV_MISMATCH         0x07
+#define OTA_ERR_VERSION_DOWNGRADE       0x08
+#define OTA_ERR_URL_EXPIRED             0x09
+#define OTA_ERR_SUB_MCU_NO_RESPONSE     0x0A
+#define OTA_ERR_SUB_MCU_TRANSFER_ERR    0x0B
+#define OTA_ERR_BUSY                    0x0C
+#define OTA_ERR_BATTERY_LOW             0x0D
+#define OTA_ERR_ABORTED_BY_USER         0x0E
+#define OTA_ERR_TIMEOUT                 0x0F
+#define OTA_ERR_SUB_ADDR_REQUIRED       0x10
+#define OTA_ERR_SUB_NOT_FOUND           0x11
 
 typedef struct {
     uint8_t sof;

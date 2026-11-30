@@ -416,8 +416,11 @@ static void process_auth_pass_command(const char *prefix, const char *data) {
       int code = api_client_send_pass_event(payload);
       if (code == 200) {
         ESP_LOGI(TAG, "Online Event Sent! Waiting for server...");
-        // Note: Do NOT open the door or beep success here. The server will
-        // approve and door open will beep.
+        // Provide immediate scan-ack beep for RFID/external Wiegand in Online/BYOC mode.
+        // Internal XR1300 QR already beeps right after UART CRC16 validation; KEYPAD beeps on '#'.
+        if (strcmp(prefix, "RFID") == 0) {
+          hal_io_buzzer_beep(2700, 80, 1);
+        }
       } else {
         ESP_LOGW(TAG, "Failed to send MQTT Event! Code: %d", code);
         app_set_temp_led(LED_COLOR_RED, LED_MODE_SOLID, 3000);
@@ -987,6 +990,7 @@ void app_state_machine_tick(void) {
         if (hal_wiegand_read_string(wg_qr_str, sizeof(wg_qr_str), &wg_qr_len)) {
           ESP_LOGI(TAG, "Wiegand QR Received: %s (Bits: %d)", wg_qr_str,
                    wg_qr_len);
+          hal_io_buzzer_beep(2700, 80, 1);
           process_auth_pass_command("QR", wg_qr_str);
         } else {
           hal_wiegand_flush();

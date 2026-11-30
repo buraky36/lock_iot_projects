@@ -456,5 +456,104 @@ esp_err_t config_manager_reset(void)
     }
 
     nvs_close(handle);
+
+    // Also clear any pending OTA job
+    config_clear_active_ota_job();
+
+    // Also clear all sub-device keys in "subkeys" namespace for clean factory reset
+    nvs_handle_t sk_handle;
+    if (nvs_open(NVS_SUBKEYS_NS, NVS_READWRITE, &sk_handle) == ESP_OK) {
+        nvs_erase_all(sk_handle);
+        nvs_commit(sk_handle);
+        nvs_close(sk_handle);
+    }
+    if (s_subkey_mutex != NULL) {
+        xSemaphoreTake(s_subkey_mutex, portMAX_DELAY);
+        memset(s_subkey_cache, 0, sizeof(s_subkey_cache));
+        xSemaphoreGive(s_subkey_mutex);
+    } else {
+        memset(s_subkey_cache, 0, sizeof(s_subkey_cache));
+    }
+    ESP_LOGI(TAG, "Subkey store cleared.");
+
     return err;
+}
+
+#define NVS_OTA_JOB_KEY "ota_job"
+
+esp_err_t config_save_active_ota_job(uint32_t request_id, uint8_t target, uint32_t target_version)
+{
+    nvs_handle_t handle;
+    esp_err_t err = nvs_open(NVS_NAMESPACE, NVS_READWRITE, &handle);
+    if (err != ESP_OK) return err;
+
+    ota_job_record_t job = {
+        .request_id = request_id,
+        .target = target,
+        .target_version = target_version,
+        .active = 1
+    };
+    err = nvs_set_blob(handle, NVS_OTA_JOB_KEY, &job, sizeof(job));
+    if (err == ESP_OK) err = nvs_commit(handle);
+    nvs_close(handle);
+    ESP_LOGI(TAG, "Saved active OTA job: req_id=%lu target=0x%02X ver=0x%08lX",
+             (unsigned long)request_id, target, (unsigned long)target_version);
+    return err;
+}
+
+esp_err_t config_get_active_ota_job(ota_job_record_t *out_job)
+{
+    if (!out_job) return ESP_ERR_INVALID_ARG;
+    memset(out_job, 0, sizeof(*out_job));
+
+    nvs_handle_t handle;
+    esp_err_t err = nvs_open(NVS_NAMESPACE, NVS_READONLY, &handle);
+    if (err != ESP_OK) return err;
+
+    size_t sz = sizeof(ota_job_record_t);
+    err = nvs_get_blob(handle, NVS_OTA_JOB_KEY, out_job, &sz);
+    nvs_close(handle);
+    return err;
+}
+
+esp_err_t config_clear_active_ota_job(void)
+{
+    nvs_handle_t handle;
+    esp_err_t err = nvs_open(NVS_NAMESPACE, NVS_READWRITE, &handle);
+    if (err != ESP_OK) return err;
+
+    err = nvs_erase_key(handle, NVS_OTA_JOB_KEY);
+    if (err == ESP_ERR_NVS_NOT_FOUND) err = ESP_OK;
+    else if (err == ESP_OK) err = nvs_commit(handle);
+    nvs_close(handle);
+    return err;
+}
+
+esp_err_t config_wifi_reset(void)
+{
+    gateway_config_t cfg = {0};
+    config_manager_load(&cfg);
+    memset(cfg.wifi_ssid, 0, sizeof(cfg.wifi_ssid));
+    memset(cfg.wifi_pass, 0, sizeof(cfg.wifi_pass));
+    cfg.is_configured = false;
+    ESP_LOGW(TAG, "Wi-Fi credentials reset (cloud/keys preserved).");
+    return config_manager_save(&cfg);
+}
+
+esp_err_t config_server_disconnect(void)
+{
+    gateway_config_t cfg = {0};
+    config_manager_load(&cfg);
+    cfg.is_claimed = false;
+    memset(cfg.device_secret, 0, sizeof(cfg.device_secret));
+    memset(cfg.local_key, 0, sizeof(cfg.local_key));
+    memset(cfg.mqtt_user, 0, sizeof(cfg.mqtt_user));
+    memset(cfg.mqtt_pass, 0, sizeof(cfg.mqtt_pass));
+    memset(cfg.mqtt_client_id, 0, sizeof(cfg.mqtt_client_id));
+    memset(cfg.mqtt_uri, 0, sizeof(cfg.mqtt_uri));
+    cfg.mqtt_port = 0;
+    cfg.mqtt_flags = 0;
+    cfg.session_epoch = 0;
+    ESP_LOGW(TAG, "Server/cloud credentials disconnected (Wi-Fi preserved).");
+    return config_manager_save(&cfg);
 }

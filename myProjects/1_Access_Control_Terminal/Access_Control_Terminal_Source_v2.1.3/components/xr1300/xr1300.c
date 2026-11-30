@@ -3,6 +3,7 @@
 #if HW_HAS_QR
 
 #include "xr1300.h"
+#include "hal_io.h"
 #include "driver/gpio.h"
 #include "driver/uart.h"
 #include <stdio.h>
@@ -198,6 +199,10 @@ static void xr1300_task(void *arg) {
       strncpy(last_qr, clean_str, sizeof(last_qr) - 1);
       last_qr[sizeof(last_qr) - 1] = '\0';
       last_qr_time_ms = now_ms;
+
+      // Emulate QR module read beep via ESP32 board buzzer strictly AFTER
+      // UART transfer and CRC16_XMODEM verification succeed (zero UART noise).
+      hal_io_buzzer_beep(2700, 80, 1);
 
       xQueueSend(xr1300_event_queue, clean_str, 0);
     }

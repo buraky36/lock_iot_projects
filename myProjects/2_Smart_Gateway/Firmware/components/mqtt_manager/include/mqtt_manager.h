@@ -17,6 +17,8 @@ typedef struct {
     size_t frame_len;
     const uint8_t *dec_frame_data; // Decrypted plaintext v2.19 Onloi frame (optional)
     size_t dec_frame_len;
+    uint16_t seq;
+    bool has_seq;
     uint8_t cmd_code;              // Parsed v2.19 CMD code
     bool has_cmd;
     const char *result;          // "ok" or "error"
@@ -111,6 +113,16 @@ void mqtt_manager_publish_command_ack(const char *request_id,
  * @brief Publish binary protocol event frame to onloi/v1/d/{deviceId}/event
  */
 void mqtt_manager_publish_proto_event(const uint8_t *frame_data, size_t frame_len);
+
+/**
+ * @brief Publish decrypted sub-device binary protocol frame to onloi/v1/d/{sub_device_id}/event
+ */
+void mqtt_manager_publish_sub_proto_event(const char *sub_device_id, const uint8_t *frame_data, size_t frame_len);
+
+/**
+ * @brief Subscribe to onloi/v1/d/{sub_device_id}/cmd (and uppercase) for a known sub-device
+ */
+void mqtt_manager_subscribe_subdevice(const char *sub_device_id);
 
 /**
  * @brief Publish FIRMWARE_STATUS (0x39) binary EVENT frame to onloi/v1/d/{deviceId}/event

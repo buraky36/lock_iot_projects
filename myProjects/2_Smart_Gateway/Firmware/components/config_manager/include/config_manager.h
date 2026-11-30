@@ -16,6 +16,12 @@ typedef struct {
     char wifi_pass[WIFI_PASS_MAX_LEN];
     char mqtt_uri[MQTT_URI_MAX_LEN];
     uint16_t mqtt_port;
+    char mqtt_user[64];
+    char mqtt_pass[64];
+    char mqtt_client_id[64];
+    uint8_t device_secret[32];
+    uint16_t session_epoch;
+    uint8_t mqtt_flags;
     char device_id[DEVICE_ID_MAX_LEN];
     bool is_configured;
     bool is_claimed;
@@ -126,5 +132,27 @@ esp_err_t subkey_get_all(subkey_entry_t *entries, size_t max_entries, size_t *ou
  * @return true if claimed, false otherwise
  */
 bool subkey_is_claimed(const uint8_t *mac);
+
+// =========================================================================
+// Active OTA Job Record (for post-reboot confirmation via FIRMWARE_STATUS)
+// =========================================================================
+
+typedef struct __attribute__((packed)) {
+    uint32_t request_id;
+    uint8_t  target;          // 0x01 = GW ESP32, 0x03 = SUB ESP32, 0x04 = SUB STM32
+    uint32_t target_version;
+    uint8_t  active;          // 1 = pending verification after reboot
+} ota_job_record_t;
+
+esp_err_t config_save_active_ota_job(uint32_t request_id, uint8_t target, uint32_t target_version);
+esp_err_t config_get_active_ota_job(ota_job_record_t *out_job);
+esp_err_t config_clear_active_ota_job(void);
+
+// =========================================================================
+// Partial Reset Helpers (Protocol v2.20: WIFI_RESET 0x58 / SERVER_DISCONNECT 0x59)
+// =========================================================================
+
+esp_err_t config_wifi_reset(void);
+esp_err_t config_server_disconnect(void);
 
 #endif // CONFIG_MANAGER_H

@@ -26,6 +26,8 @@ typedef struct {
     uint32_t plain_fw_crc32;
     uint64_t url_expires_at;
     char url[512];
+    bool has_sha256;
+    bool has_crc32;
 } ota_v2_params_t;
 
 typedef void (*ota_status_cb_t)(const char *status, const char *reason);
@@ -79,5 +81,15 @@ bool ota_manager_is_aborted(uint32_t request_id);
  * @brief Clear abort flag before starting a new OTA job.
  */
 void ota_manager_clear_abort(void);
+
+/**
+ * @brief Check whether any OTA job (GW HTTP download, sub staging, or sub BLE transfer) is active.
+ */
+bool ota_manager_is_running(void);
+
+/**
+ * @brief Mark BLE sub-device OTA transfer active/inactive (used by ble_manager).
+ */
+void ota_manager_set_sub_ota_active(bool active);
 
 #endif // OTA_MANAGER_H

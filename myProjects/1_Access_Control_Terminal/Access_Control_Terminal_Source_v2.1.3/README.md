@@ -66,8 +66,12 @@ pio run -e pin_rfid -t upload --upload-port COM3
 3. **Bozuk Çerçeve Reddi ve Anında Yeniden Okuma Tetiklemesi (`$108000-ADB0`):**
    - `CRC16` doğrulamasından geçemeyen (hatta basılabilir ASCII `32..126` dışına düşen tek bir biti bile bozulmuş) paketler kesinlikle düşürülür ve `2500 ms` okuma bekleme süresi (cooldown) tetiklenmez.
    - Aynı anda `XR1300`'e UART TX (`GPIO 25`) üzerinden `$108000-ADB0\r\n` (*Command Trigger 1*, min `150 ms` aralıkla) gönderilerek kameranın QR kodu anında temiz olarak tekrar okuması sağlanır; açılış doğrulamaları sonrası `$020B00-33A1` ile çalışma zamanı komut ACK yanıtı (`$000100-6148`) kapatılarak yeniden tetikleme yanıtlarının QR verisine karışması engellendi.
-4. **XR1300 Dahili PWM Gürültü Susturma ve Hızlı Tekrar Okuma Ayarları:**
+4. **XR1300 Dahili PWM Gürültü Susturma, ESP32 Okuma Bipi ve Hızlı Tekrar Okuma:**
    - UART aktarımı sırasında modül içi 2.7 kHz PWM kaynaklı voltaj/saat dalgalanmasını kesmek için `$150000-EC9C` (Power-Up Beep kapalı) ve `$150100-9A28` (Read Beep kapalı) uygulandı.
+   - Bunun yerine, UART aktarımı ve `CRC16_XMODEM` doğrulaması **%100 tamamlandıktan sonra** ESP32 anakart buzzer'ı (`GPIO 2`) üzerinden `2700 Hz / 80 ms` okuma onay bipi çalınmaktadır (`xr1300.c` ve Online/BYOC modunda harici Wiegand/RFID için `app_state_machine.c`). Böylece UART hattına gürültü vermeden müşterinin kendi MQTT (BYOC) broker'ına bağlanıldığında dahi anında sesli okuma geri bildirimi alınır.
    - Okuma aralıkları `$100300-3441` ve `$101304-52D4` ile minimize edildi ve standart çerçeve sonu için `$201003-881D` (`CRLF`) aktif edildi.
-5. **`OE0112 (RFID_ONLY)` LED Senaryosu (`v2.1.2`):**
+5. **Harici Wiegand (`26/34-bit` ve ASCII QR) Bit Kayması & Parazit Koruması (`hal_wiegand.c`):**
+   - Kesme (ISR) içinde `15 µs` kararlı LOW doğrulaması, karşı hattın HIGH kalma kontrolü ve hem `D0` hem `D1` için ortak `250 µs` darbe kilidi (`wg_last_bit_time`) eklenerek kablo/TXS0102 çınlamaları ve `D0 <-> D1` crosstalk parazitlerinin fazladan bit eklemesi önlendi.
+   - `26-bit` ve `34-bit` kart/QR okumalarında eksik bit (`25/33-bit`) tahmin toleransları kaldırılarak katı Even/Odd parity doğrulaması eklendi; Wiegand string QR çözücüde bit kaydırma (`off=1`) ve 7-bit (`0x7F`) maskelemesi kaldırılarak tam 8-bit ASCII doğrulaması zorunlu kılındı.
+6. **`OE0112 (RFID_ONLY)` LED Senaryosu (`v2.1.2`):**
    - `OE0112 (RFID_ONLY)` modelinde bekleme modunda (IDLE) ve kart okutma uyandırmasında tuş takımı arka aydınlatma LED'lerinin sönük kalması (`ANIM_NONE`) sağlandı.

@@ -357,43 +357,58 @@ void app_main(void)
             localtime_r(&now, &timeinfo);
             ESP_LOGI(TAG, "Current time synced: %s", asctime(&timeinfo));
 
-            // We must perform HTTPS claim to get MQTT credentials
-            api_claim_response_t claim_resp;
-            memset(&claim_resp, 0, sizeof(claim_resp));
-            ESP_LOGI(TAG, "Requesting MQTT credentials from API...");
-            err = api_manager_claim_gateway(config.device_id, GATEWAY_DEVICE_CODE, g_provisioning_token, &claim_resp);
-            
-            if (err == ESP_OK) {
-                ESP_LOGI(TAG, "HTTPS Claim successful!");
-
-                if (config.is_claimed && strlen(claim_resp.device_secret) > 0) {
-                    char local_key_b64[64] = {0};
-                    size_t b64_len = 0;
-                    mbedtls_base64_encode((unsigned char *)local_key_b64, sizeof(local_key_b64), &b64_len, config.local_key, 32);
-                    ESP_LOGI(TAG, "Syncing Local Key to backend API...");
-                    api_manager_sync_local_key(config.device_id, claim_resp.device_secret, local_key_b64);
-                }
-
-                // Initialize and start MQTT manager
-                const char *chosen_client_id = (strlen(claim_resp.device_id) > 0) ? claim_resp.device_id : NULL;
-                err = mqtt_manager_init(claim_resp.mqtt_uri, claim_resp.mqtt_port, config.device_id, chosen_client_id, claim_resp.mqtt_username, claim_resp.mqtt_password, claim_resp.session_epoch);
+            if (strlen(config.mqtt_uri) > 0 && strlen(config.mqtt_user) > 0) {
+                // Broker credentials already provisioned via BLE SET_CLOUD_CONFIG (0x06) per v1.4 Section 2 Step 4
+                ESP_LOGI(TAG, "Using SET_CLOUD_CONFIG NVS broker: %s (port=%u, user=%s)",
+                         config.mqtt_uri, config.mqtt_port, config.mqtt_user);
+                const char *cid = (strlen(config.mqtt_client_id) > 0) ? config.mqtt_client_id : NULL;
+                uint16_t epoch = (config.session_epoch > 0) ? config.session_epoch : 1;
+                err = mqtt_manager_init(config.mqtt_uri, config.mqtt_port, config.device_id,
+                                        cid, config.mqtt_user, config.mqtt_pass, epoch);
                 if (err == ESP_OK) {
                     mqtt_manager_start();
                 } else {
                     ESP_LOGE(TAG, "MQTT Manager initialization failed.");
                 }
             } else {
-                ESP_LOGW(TAG, "HTTPS Claim returned error (%s). Device may already be claimed on backend.", esp_err_to_name(err));
-                ESP_LOGI(TAG, "Proceeding with standard Gateway MQTT credentials...");
+                // Fallback: perform HTTPS claim to get MQTT credentials
+                api_claim_response_t claim_resp;
+                memset(&claim_resp, 0, sizeof(claim_resp));
+                ESP_LOGI(TAG, "Requesting MQTT credentials from API...");
+                err = api_manager_claim_gateway(config.device_id, GATEWAY_DEVICE_CODE, g_provisioning_token, &claim_resp);
 
-                char fallback_client_id[64];
-                snprintf(fallback_client_id, sizeof(fallback_client_id), "gw-%s", config.device_id);
-                
-                err = mqtt_manager_init("mqtt.onloi.com", 1883, config.device_id, fallback_client_id, "mqttuser", "valrhRa27AeW2Ynv", 1);
                 if (err == ESP_OK) {
-                    mqtt_manager_start();
+                    ESP_LOGI(TAG, "HTTPS Claim successful!");
+
+                    if (config.is_claimed && strlen(claim_resp.device_secret) > 0) {
+                        char local_key_b64[64] = {0};
+                        size_t b64_len = 0;
+                        mbedtls_base64_encode((unsigned char *)local_key_b64, sizeof(local_key_b64), &b64_len, config.local_key, 32);
+                        ESP_LOGI(TAG, "Syncing Local Key to backend API...");
+                        api_manager_sync_local_key(config.device_id, claim_resp.device_secret, local_key_b64);
+                    }
+
+                    // Initialize and start MQTT manager
+                    const char *chosen_client_id = (strlen(claim_resp.device_id) > 0) ? claim_resp.device_id : NULL;
+                    err = mqtt_manager_init(claim_resp.mqtt_uri, claim_resp.mqtt_port, config.device_id, chosen_client_id, claim_resp.mqtt_username, claim_resp.mqtt_password, claim_resp.session_epoch);
+                    if (err == ESP_OK) {
+                        mqtt_manager_start();
+                    } else {
+                        ESP_LOGE(TAG, "MQTT Manager initialization failed.");
+                    }
                 } else {
-                    ESP_LOGE(TAG, "Fallback MQTT Manager initialization failed.");
+                    ESP_LOGW(TAG, "HTTPS Claim returned error (%s). Device may already be claimed on backend.", esp_err_to_name(err));
+                    ESP_LOGI(TAG, "Proceeding with standard Gateway MQTT credentials...");
+
+                    char fallback_client_id[64];
+                    snprintf(fallback_client_id, sizeof(fallback_client_id), "gw-%s", config.device_id);
+
+                    err = mqtt_manager_init("mqtt.onloi.com", 1883, config.device_id, fallback_client_id, "mqttuser", "valrhRa27AeW2Ynv", 1);
+                    if (err == ESP_OK) {
+                        mqtt_manager_start();
+                    } else {
+                        ESP_LOGE(TAG, "Fallback MQTT Manager initialization failed.");
+                    }
                 }
             }
         } else {

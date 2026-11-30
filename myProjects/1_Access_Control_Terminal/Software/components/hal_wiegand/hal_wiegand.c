@@ -15,9 +15,11 @@ void hal_shift_reg_set_wiegand_en(bool state);
 bool hal_shift_reg_get_wiegand_en(void);
 
 #define MAX_WG_BITS 512
-// Standard Wiegand pulses are spaced 1000us-2000us apart (min 80us for fast bursts).
-// Noise, ringing or bouncing (<80us) is actively rejected.
-#define MIN_WG_PULSE_INTERVAL_US 80
+// Standard Wiegand pulses are spaced 1000us-2000us apart with 40-100us LOW width.
+// 250us shared D0/D1 lockout blocks rising-edge ringing and inter-wire crosstalk.
+#define MIN_WG_PULSE_INTERVAL_US 250
+// Stable LOW hold verification inside ISR to reject sub-15us EMI/TXS0102 glitches.
+#define WG_MIN_STABLE_LOW_US 15
 // Standard Wiegand inter-frame timeout (gap after last bit of card/QR).
 #define WG_FRAME_TIMEOUT_US 25000
 
@@ -44,48 +46,63 @@ static volatile uint8_t s_d0_interval_head = 0;
 static volatile uint16_t s_last_bit_count = 0;
 static volatile uint32_t s_last_card_id = 0;
 
-static void IRAM_ATTR wiegand_d0_isr_handler(void* arg) {
-    int64_t now = esp_timer_get_time();
-    int32_t delta = (int32_t)(now - s_last_d0_edge_time);
-    s_last_d0_edge_time = now;
-
-    if (delta > 0 && delta < 10000000) {
-        if (delta < s_min_d0_interval_us) s_min_d0_interval_us = delta;
-        if (delta > s_max_d0_interval_us) s_max_d0_interval_us = delta;
-        s_last_d0_interval_us = delta;
-        s_d0_intervals[s_d0_interval_head & 0x0F] = delta;
-        s_d0_interval_head++;
-    }
-
-    // Glitch filter: edges arriving faster than 80us are reflections/ringing
-    if (delta < MIN_WG_PULSE_INTERVAL_US) {
+static void IRAM_ATTR wiegand_handle_edge(uint8_t bit_val, gpio_num_t active_pin, gpio_num_t other_pin) {
+    // Reject narrow EMI spikes, TXS0102 one-shot ringing, and common-mode dips
+    ets_delay_us(WG_MIN_STABLE_LOW_US);
+    if (gpio_get_level(active_pin) != 0 || gpio_get_level(other_pin) == 0) {
         return;
     }
 
-    s_d0_pulses++;
+    int64_t now = esp_timer_get_time();
+
+    portENTER_CRITICAL_ISR(&wg_spinlock);
+    if (bit_val == 0) {
+        int32_t delta = (int32_t)(now - s_last_d0_edge_time);
+        s_last_d0_edge_time = now;
+        if (delta > 0 && delta < 10000000) {
+            if (delta < s_min_d0_interval_us) s_min_d0_interval_us = delta;
+            if (delta > s_max_d0_interval_us) s_max_d0_interval_us = delta;
+            s_last_d0_interval_us = delta;
+            s_d0_intervals[s_d0_interval_head & 0x0F] = delta;
+            s_d0_interval_head++;
+        }
+    } else {
+        s_last_d1_edge_time = now;
+    }
+
+    // Shared D0/D1 pulse-interval gate: D0 and D1 never occur simultaneously or <250us apart
+    if ((wg_bit_count > 0 || wg_last_bit_time > 0) &&
+        (now - wg_last_bit_time) < MIN_WG_PULSE_INTERVAL_US) {
+        portEXIT_CRITICAL_ISR(&wg_spinlock);
+        return;
+    }
+
+    if (bit_val == 0) {
+        s_d0_pulses++;
+    } else {
+        s_d1_pulses++;
+    }
+
     if (wg_bit_count < MAX_WG_BITS) {
-        wg_data_buf[wg_bit_count / 8] &= ~(1 << (7 - (wg_bit_count % 8)));
+        if (bit_val) {
+            wg_data_buf[wg_bit_count / 8] |= (1 << (7 - (wg_bit_count % 8)));
+        } else {
+            wg_data_buf[wg_bit_count / 8] &= ~(1 << (7 - (wg_bit_count % 8)));
+        }
         wg_bit_count++;
     }
     wg_last_bit_time = now;
+    portEXIT_CRITICAL_ISR(&wg_spinlock);
+}
+
+static void IRAM_ATTR wiegand_d0_isr_handler(void* arg) {
+    (void)arg;
+    wiegand_handle_edge(0, PIN_WIEGAND_D0, PIN_WIEGAND_D1);
 }
 
 static void IRAM_ATTR wiegand_d1_isr_handler(void* arg) {
-    int64_t now = esp_timer_get_time();
-    int32_t delta = (int32_t)(now - s_last_d1_edge_time);
-    s_last_d1_edge_time = now;
-
-    // Glitch filter: edges arriving faster than 80us are reflections/ringing
-    if (delta < MIN_WG_PULSE_INTERVAL_US) {
-        return;
-    }
-
-    s_d1_pulses++;
-    if (wg_bit_count < MAX_WG_BITS) {
-        wg_data_buf[wg_bit_count / 8] |= (1 << (7 - (wg_bit_count % 8)));
-        wg_bit_count++;
-    }
-    wg_last_bit_time = now;
+    (void)arg;
+    wiegand_handle_edge(1, PIN_WIEGAND_D1, PIN_WIEGAND_D0);
 }
 
 void hal_wiegand_init(void) {
@@ -142,41 +159,63 @@ static inline uint8_t reverse8(uint8_t b) {
     return b;
 }
 
+static bool wiegand_verify_parity(uint64_t raw_bits, uint16_t bit_count) {
+    if (bit_count == 26) {
+        int even_ones = __builtin_popcountll((raw_bits >> 13) & 0x1FFFULL);
+        int odd_ones = __builtin_popcountll(raw_bits & 0x1FFFULL);
+        return ((even_ones & 1) == 0) && ((odd_ones & 1) == 1);
+    }
+    if (bit_count == 34) {
+        int even_ones = __builtin_popcountll((raw_bits >> 17) & 0x1FFFFULL);
+        int odd_ones = __builtin_popcountll(raw_bits & 0x1FFFFULL);
+        return ((even_ones & 1) == 0) && ((odd_ones & 1) == 1);
+    }
+    return false;
+}
+
+static bool wiegand_decode_strict_ascii(char *out_buf, size_t max_out, bool lsb_first) {
+    if (!wg_available || wg_ready_bit_count < 16 || (wg_ready_bit_count % 8) != 0) {
+        return false;
+    }
+    size_t byte_len = wg_ready_bit_count / 8;
+    if (byte_len == 0 || byte_len >= max_out) {
+        return false;
+    }
+
+    for (size_t b = 0; b < byte_len; b++) {
+        uint8_t byte_val = 0;
+        for (int bit = 0; bit < 8; bit++) {
+            int bit_idx = (int)b * 8 + bit;
+            if (wg_ready_data_buf[bit_idx / 8] & (1 << (7 - (bit_idx % 8)))) {
+                byte_val |= (1 << (7 - bit));
+            }
+        }
+        if (lsb_first) {
+            byte_val = reverse8(byte_val);
+        }
+        // Strict 8-bit printable ASCII check (do not mask bit 7 or skip corrupted bytes)
+        if (!((byte_val >= 0x20 && byte_val <= 0x7E) ||
+              byte_val == '\r' || byte_val == '\n' || byte_val == '\t')) {
+            return false;
+        }
+        out_buf[b] = (char)byte_val;
+    }
+    out_buf[byte_len] = '\0';
+    return true;
+}
+
 uint16_t hal_wiegand_peek_bit_count(void) {
     if (!wg_available) return 0;
     return wg_ready_bit_count;
 }
 
 bool hal_wiegand_is_printable_string(void) {
-    if (!wg_available || wg_ready_bit_count < 16) return false;
-    size_t byte_len = wg_ready_bit_count / 8;
-    if (byte_len == 0) return false;
-
-    size_t best_printable = 0;
-    for (int rev = 0; rev <= 1; rev++) {
-        for (int off = 0; off <= 1; off++) {
-            size_t count = 0;
-            size_t total = (wg_ready_bit_count >= off) ? (wg_ready_bit_count - off) / 8 : 0;
-            if (total == 0) continue;
-            for (size_t b = 0; b < total; b++) {
-                uint8_t byte_val = 0;
-                for (int bit = 0; bit < 8; bit++) {
-                    int bit_idx = off + (int)b * 8 + bit;
-                    if (wg_ready_data_buf[bit_idx / 8] & (1 << (7 - (bit_idx % 8)))) {
-                        byte_val |= (1 << (7 - bit));
-                    }
-                }
-                if (rev) byte_val = reverse8(byte_val);
-                byte_val &= 0x7F;
-                if ((byte_val >= 0x20 && byte_val <= 0x7E) || byte_val == '\r' || byte_val == '\n' || byte_val == '\t') {
-                    count++;
-                }
-            }
-            if (count > best_printable) best_printable = count;
-        }
+    if (!wg_available || wg_ready_bit_count < 48 || (wg_ready_bit_count % 8) != 0) {
+        return false;
     }
-    // If at least 70% of bytes are printable, consider it a string/QR
-    return (best_printable * 10 >= byte_len * 7);
+    char tmp_buf[(MAX_WG_BITS / 8) + 1];
+    return wiegand_decode_strict_ascii(tmp_buf, sizeof(tmp_buf), false) ||
+           wiegand_decode_strict_ascii(tmp_buf, sizeof(tmp_buf), true);
 }
 
 void hal_wiegand_flush(void) {
@@ -188,61 +227,72 @@ void hal_wiegand_flush(void) {
 }
 
 bool hal_wiegand_available(void) {
-    if (wg_bit_count > 0) {
-        int64_t now = esp_timer_get_time();
-        // Frame timeout after last received pulse (standard Wiegand bit gap is 1-2ms).
-        // 10ms cleanly finishes cards while wiping 50Hz (20ms) mains noise before next cycle.
-        if ((now - wg_last_bit_time) > WG_FRAME_TIMEOUT_US) {
-            portENTER_CRITICAL(&wg_spinlock);
-            // Ignore incomplete fragments / noise bursts (< 24 bits)
-            if (wg_bit_count < 24) {
-                memset((void*)wg_data_buf, 0, sizeof(wg_data_buf));
-                wg_bit_count = 0;
-                portEXIT_CRITICAL(&wg_spinlock);
-                return wg_available;
-            }
+    int64_t now = esp_timer_get_time();
+    bool frame_ready = false;
 
+    portENTER_CRITICAL(&wg_spinlock);
+    if (wg_bit_count > 0 && (now - wg_last_bit_time) > WG_FRAME_TIMEOUT_US) {
+        // Ignore incomplete fragments / noise bursts (< 24 bits)
+        if (wg_bit_count < 24) {
+            memset((void*)wg_data_buf, 0, sizeof(wg_data_buf));
+            wg_bit_count = 0;
+        } else {
             memcpy(wg_ready_data_buf, (const void*)wg_data_buf, sizeof(wg_data_buf));
             wg_ready_bit_count = wg_bit_count;
             memset((void*)wg_data_buf, 0, sizeof(wg_data_buf));
             wg_bit_count = 0;
             wg_available = true;
-            portEXIT_CRITICAL(&wg_spinlock);
-            
-            s_last_bit_count = wg_ready_bit_count;
-
-            if (wg_ready_bit_count <= 64) {
-                uint64_t tmp = 0;
-                for (int i = 0; i < wg_ready_bit_count; i++) {
-                    tmp <<= 1;
-                    if (wg_ready_data_buf[i / 8] & (1 << (7 - (i % 8)))) {
-                        tmp |= 1;
-                    }
-                }
-                ESP_LOGI(TAG, "Wiegand Packet Complete: Raw Data = 0x%08llX (Bits: %d, D0 Pulses: %lu, D1 Pulses: %lu)",
-                         (unsigned long long)tmp, wg_ready_bit_count,
-                         (unsigned long)s_d0_pulses, (unsigned long)s_d1_pulses);
-            } else {
-                ESP_LOGI(TAG, "Wiegand Packet Complete: Long Payload (Bits: %d, D0 Pulses: %lu, D1 Pulses: %lu)",
-                         wg_ready_bit_count, (unsigned long)s_d0_pulses, (unsigned long)s_d1_pulses);
-            }
+            frame_ready = true;
         }
     }
+    portEXIT_CRITICAL(&wg_spinlock);
+
+    if (frame_ready) {
+        s_last_bit_count = wg_ready_bit_count;
+
+        if (wg_ready_bit_count == 26 || wg_ready_bit_count == 34) {
+            uint64_t tmp = 0;
+            for (int i = 0; i < wg_ready_bit_count; i++) {
+                tmp <<= 1;
+                if (wg_ready_data_buf[i / 8] & (1 << (7 - (i % 8)))) {
+                    tmp |= 1;
+                }
+            }
+            if (!wiegand_verify_parity(tmp, wg_ready_bit_count)) {
+                ESP_LOGW(TAG, "Wiegand %d-bit parity FAILED! Raw=0x%09llX (D0=%lu, D1=%lu) -> frame rejected",
+                         wg_ready_bit_count, (unsigned long long)tmp,
+                         (unsigned long)s_d0_pulses, (unsigned long)s_d1_pulses);
+                hal_wiegand_flush();
+                return false;
+            }
+            ESP_LOGI(TAG, "Wiegand %d-bit Packet OK: Raw=0x%09llX (D0=%lu, D1=%lu)",
+                     wg_ready_bit_count, (unsigned long long)tmp,
+                     (unsigned long)s_d0_pulses, (unsigned long)s_d1_pulses);
+        } else if (wg_ready_bit_count >= 48 && (wg_ready_bit_count % 8 == 0) &&
+                   hal_wiegand_is_printable_string()) {
+            ESP_LOGI(TAG, "Wiegand String Packet OK (Bits: %d, D0=%lu, D1=%lu)",
+                     wg_ready_bit_count, (unsigned long)s_d0_pulses, (unsigned long)s_d1_pulses);
+        } else {
+            ESP_LOGW(TAG, "Wiegand invalid/corrupted frame (Bits: %d, D0=%lu, D1=%lu) -> frame rejected",
+                     wg_ready_bit_count, (unsigned long)s_d0_pulses, (unsigned long)s_d1_pulses);
+            hal_wiegand_flush();
+            return false;
+        }
+    }
+
     return wg_available;
 }
 
 uint32_t hal_wiegand_read(uint8_t *bits) {
     if (!wg_available) return 0;
-    
-    // Safety check: Any payload > 64 bits is NEVER an RFID card (it's QR / long payload).
-    // Reject it immediately to prevent uint64_t overflow / undefined behavior.
-    if (wg_ready_bit_count > 64) {
-        ESP_LOGW(TAG, "Rejected RFID card read for oversized payload (%d bits > 64 bits)", wg_ready_bit_count);
-        wg_available = false;
+
+    if (wg_ready_bit_count != 26 && wg_ready_bit_count != 34) {
+        ESP_LOGW(TAG, "Rejected Wiegand ID read for invalid bit length (%d bits)", wg_ready_bit_count);
+        hal_wiegand_flush();
         if (bits) *bits = 0;
         return 0;
     }
-    
+
     uint64_t tmp = 0;
     for (int i = 0; i < wg_ready_bit_count; i++) {
         tmp <<= 1;
@@ -250,88 +300,65 @@ uint32_t hal_wiegand_read(uint8_t *bits) {
             tmp |= 1;
         }
     }
-    
-    uint32_t card_id = 0;
-    
-    // Auto-strip parity if the length indicates standard formats
-    if (wg_ready_bit_count == 26 || wg_ready_bit_count == 25) {
-        card_id = (tmp >> 1) & 0xFFFFFF; 
-    } else if (wg_ready_bit_count == 34 || wg_ready_bit_count == 33) {
-        card_id = (tmp >> 1) & 0xFFFFFFFF;
-    } else {
-        card_id = tmp & 0xFFFFFFFF;
+
+    if (!wiegand_verify_parity(tmp, wg_ready_bit_count)) {
+        ESP_LOGW(TAG, "Rejected Wiegand ID read: parity mismatch (%d bits)", wg_ready_bit_count);
+        hal_wiegand_flush();
+        if (bits) *bits = 0;
+        return 0;
     }
-    
+
+    uint32_t card_id = (wg_ready_bit_count == 26)
+                           ? (uint32_t)((tmp >> 1) & 0xFFFFFFULL)
+                           : (uint32_t)((tmp >> 1) & 0xFFFFFFFFULL);
+
     if (bits) *bits = (uint8_t)wg_ready_bit_count;
     wg_available = false;
     s_last_card_id = card_id;
 
     ESP_LOGI(TAG, "Wiegand Read: Card ID = %lu (Bits: %d)", (unsigned long)card_id, wg_ready_bit_count);
-    
+
     return card_id;
 }
 
 bool hal_wiegand_read_string(char *out_str, size_t max_len, uint16_t *bit_len_out) {
     if (!wg_available || out_str == NULL || max_len == 0) return false;
-    
+
     if (bit_len_out) *bit_len_out = wg_ready_bit_count;
-    
-    char best_str[128] = {0};
+
+    char cand[2][(MAX_WG_BITS / 8) + 1];
+    bool valid[2] = {
+        wiegand_decode_strict_ascii(cand[0], sizeof(cand[0]), true),  // LSB-first
+        wiegand_decode_strict_ascii(cand[1], sizeof(cand[1]), false)  // MSB-first
+    };
+
+    int chosen = -1;
     int best_score = -1;
-
-    // Search across LSB-first (rev=1) and MSB-first (rev=0), bit offsets 0..1
-    for (int rev = 1; rev >= 0; rev--) {
-        for (int off = 0; off <= 1; off++) {
-            char cand[128] = {0};
-            size_t c_idx = 0;
-            size_t total = (wg_ready_bit_count >= off) ? (wg_ready_bit_count - off) / 8 : 0;
-            if (total >= sizeof(cand)) total = sizeof(cand) - 1;
-
-            int printable = 0;
-            for (size_t b = 0; b < total && c_idx < sizeof(cand) - 1; b++) {
-                uint8_t byte_val = 0;
-                for (int bit = 0; bit < 8; bit++) {
-                    int bit_idx = off + (int)b * 8 + bit;
-                    if (wg_ready_data_buf[bit_idx / 8] & (1 << (7 - (bit_idx % 8)))) {
-                        byte_val |= (1 << (7 - bit));
-                    }
-                }
-                if (rev) byte_val = reverse8(byte_val);
-                byte_val &= 0x7F; // 7-bit ASCII
-                if ((byte_val >= 0x20 && byte_val <= 0x7E) || byte_val == '\r' || byte_val == '\n' || byte_val == '\t') {
-                    cand[c_idx++] = (char)byte_val;
-                    printable++;
-                }
-            }
-            cand[c_idx] = '\0';
-            while (c_idx > 0 && (cand[c_idx - 1] == '\r' || cand[c_idx - 1] == '\n' || cand[c_idx - 1] == ' ')) {
-                cand[--c_idx] = '\0';
-            }
-
-            int score = printable * 10;
-            if (c_idx >= 3 && strcmp(cand + c_idx - 3, ",QR") == 0) {
-                score += 1000; // Strong match for Dynamic QR pattern
-            }
-            if (score > best_score) {
-                best_score = score;
-                strncpy(best_str, cand, sizeof(best_str) - 1);
-                best_str[sizeof(best_str) - 1] = '\0';
-            }
+    for (int i = 0; i < 2; i++) {
+        if (!valid[i]) continue;
+        size_t len = strlen(cand[i]);
+        while (len > 0 && (cand[i][len - 1] == '\r' || cand[i][len - 1] == '\n' || cand[i][len - 1] == ' ')) {
+            cand[i][--len] = '\0';
+        }
+        int score = (int)len;
+        if (len >= 3 && strcmp(cand[i] + len - 3, ",QR") == 0) {
+            score += 1000;
+        }
+        if (score > best_score) {
+            best_score = score;
+            chosen = i;
         }
     }
 
-    if (best_score <= 0) {
-        wg_available = false;
+    wg_available = false;
+    if (chosen < 0 || strlen(cand[chosen]) == 0) {
         out_str[0] = '\0';
         return false;
     }
 
-    strncpy(out_str, best_str, max_len - 1);
+    strncpy(out_str, cand[chosen], max_len - 1);
     out_str[max_len - 1] = '\0';
-    size_t c_idx = strlen(out_str);
-
-    wg_available = false;
-    return (c_idx > 0);
+    return true;
 }
 
 // Diagnostic getters

@@ -69,20 +69,70 @@ static void delayed_restart_task(void *arg) {
     vTaskDelete(NULL);
 }
 
+static uint8_t s_ble_rx_buf[1024];
+static size_t s_ble_rx_len = 0;
+
 static int gatt_svr_chr_access(uint16_t conn_handle, uint16_t attr_handle,
                                struct ble_gatt_access_ctxt *ctxt,
                                void *arg)
 {
     if (ctxt->op == BLE_GATT_ACCESS_OP_WRITE_CHR) {
-        uint16_t len = OS_MBUF_PKTLEN(ctxt->om);
-        ESP_LOGI(TAG, "Data received on RX characteristic. Length: %d", len);
-        
-        uint8_t *rx_buf = malloc(len);
-        if (rx_buf == NULL) return 0;
-        os_mbuf_copydata(ctxt->om, 0, len, rx_buf);
+        uint16_t chunk_len = OS_MBUF_PKTLEN(ctxt->om);
+        ESP_LOGI(TAG, "Data received on RX characteristic. Chunk length: %d", chunk_len);
+        if (chunk_len == 0) return 0;
 
-        ble_frame_t rx_frame;
-        if (ble_frame_parse(rx_buf, len, &rx_frame)) {
+        if (s_ble_rx_len + chunk_len > sizeof(s_ble_rx_buf)) {
+            ESP_LOGW(TAG, "BLE RX buffer overflow (%u + %u), resetting",
+                     (unsigned)s_ble_rx_len, chunk_len);
+            s_ble_rx_len = 0;
+            if (chunk_len > sizeof(s_ble_rx_buf)) return 0;
+        }
+
+        os_mbuf_copydata(ctxt->om, 0, chunk_len, s_ble_rx_buf + s_ble_rx_len);
+        s_ble_rx_len += chunk_len;
+
+        while (s_ble_rx_len > 0) {
+            if (s_ble_rx_buf[0] != BLE_FRAME_SOF) {
+                size_t drop = 1;
+                while (drop < s_ble_rx_len && s_ble_rx_buf[drop] != BLE_FRAME_SOF) drop++;
+                if (s_ble_rx_len > drop) {
+                    memmove(s_ble_rx_buf, s_ble_rx_buf + drop, s_ble_rx_len - drop);
+                }
+                s_ble_rx_len -= drop;
+                continue;
+            }
+            if (s_ble_rx_len < 19) break;
+            if (s_ble_rx_buf[1] != 0x01 && s_ble_rx_buf[1] != 0x02) {
+                memmove(s_ble_rx_buf, s_ble_rx_buf + 1, --s_ble_rx_len);
+                continue;
+            }
+
+            uint16_t pl_len = ((uint16_t)s_ble_rx_buf[6] << 8) | s_ble_rx_buf[7];
+            size_t len = 19U + pl_len;
+            if (len > sizeof(s_ble_rx_buf)) {
+                ESP_LOGW(TAG, "BLE RX frame exceeds 1024 bytes (%u), resetting", (unsigned)len);
+                s_ble_rx_len = 0;
+                break;
+            }
+            if (s_ble_rx_len < len) {
+                ESP_LOGD(TAG, "Waiting for remaining BLE frame chunks (%u/%u)",
+                         (unsigned)s_ble_rx_len, (unsigned)len);
+                break;
+            }
+
+            uint8_t *rx_buf = malloc(len);
+            if (rx_buf == NULL) {
+                s_ble_rx_len = 0;
+                return 0;
+            }
+            memcpy(rx_buf, s_ble_rx_buf, len);
+            if (s_ble_rx_len > len) {
+                memmove(s_ble_rx_buf, s_ble_rx_buf + len, s_ble_rx_len - len);
+            }
+            s_ble_rx_len -= len;
+
+            ble_frame_t rx_frame;
+            if (ble_frame_parse(rx_buf, (uint16_t)len, &rx_frame)) {
             ESP_LOGI(TAG, "Parsed Frame -> CMD: 0x%02X, TYPE: 0x%02X, SEQ: %d, LEN: %d", 
                      rx_frame.cmd, rx_frame.type, rx_frame.seq, rx_frame.len);
             
@@ -347,28 +397,156 @@ static int gatt_svr_chr_access(uint16_t conn_handle, uint16_t attr_handle,
                 if (ap_records != NULL) {
                     free(ap_records);
                 }
+            } else if (rx_frame.cmd == BLE_CMD_SET_CLOUD_CONFIG && rx_frame.type == 0x01) { // SET_CLOUD_CONFIG (0x06)
+                ESP_LOGI(TAG, "Received SET_CLOUD_CONFIG (0x06) Request (len=%d)", rx_frame.len);
+                uint8_t *pt_buf = NULL;
+                const uint8_t *pl = rx_frame.payload;
+                uint16_t pl_len = rx_frame.len;
+
+                // Try AES-GCM decrypt under g_session_key: [nonce(12) | ciphertext | tag(16)]
+                if (rx_frame.len >= 28) {
+                    uint16_t cipher_len = rx_frame.len - 28;
+                    pt_buf = malloc(cipher_len + 1);
+                    if (pt_buf != NULL) {
+                        const uint8_t *iv = rx_frame.payload;
+                        const uint8_t *ct = rx_frame.payload + 12;
+                        const uint8_t *tag = rx_frame.payload + 12 + cipher_len;
+                        if (crypto_aes_gcm_decrypt(g_session_key, iv, ct, cipher_len, NULL, 0, tag, pt_buf)) {
+                            pl = pt_buf;
+                            pl_len = cipher_len;
+                            ESP_LOGI(TAG, "SET_CLOUD_CONFIG decrypted successfully (pt_len=%u)", pl_len);
+                        } else {
+                            free(pt_buf);
+                            pt_buf = NULL;
+                        }
+                    }
+                }
+
+                bool parse_ok = false;
+                if (pl != NULL && pl_len >= 6) {
+                    uint16_t pos = 0;
+                    uint8_t flags = pl[pos++];
+                    uint16_t port = ((uint16_t)pl[pos] << 8) | pl[pos + 1];
+                    pos += 2;
+
+                    uint8_t host_len = pl[pos++];
+                    if (pos + host_len < pl_len && host_len < 96) {
+                        char host[96] = {0};
+                        memcpy(host, pl + pos, host_len);
+                        pos += host_len;
+
+                        uint8_t user_len = (pos < pl_len) ? pl[pos++] : 0;
+                        if (pos + user_len <= pl_len && user_len < 64) {
+                            char user[64] = {0};
+                            memcpy(user, pl + pos, user_len);
+                            pos += user_len;
+
+                            uint8_t pass_len = (pos < pl_len) ? pl[pos++] : 0;
+                            if (pos + pass_len <= pl_len && pass_len < 64) {
+                                char pass[64] = {0};
+                                memcpy(pass, pl + pos, pass_len);
+                                pos += pass_len;
+
+                                uint8_t cid_len = (pos < pl_len) ? pl[pos++] : 0;
+                                if (pos + cid_len <= pl_len && cid_len < 64) {
+                                    char cid[64] = {0};
+                                    if (cid_len > 0) {
+                                        memcpy(cid, pl + pos, cid_len);
+                                        pos += cid_len;
+                                    }
+
+                                    gateway_config_t *cfg = malloc(sizeof(gateway_config_t));
+                                    if (cfg != NULL) {
+                                        memset(cfg, 0, sizeof(*cfg));
+                                        config_manager_load(cfg);
+                                        cfg->mqtt_flags = flags;
+                                        cfg->mqtt_port = port;
+                                        snprintf(cfg->mqtt_uri, sizeof(cfg->mqtt_uri), "%s://%s:%u",
+                                                 (flags & 0x01) ? "mqtts" : "mqtt", host, port);
+                                        snprintf(cfg->mqtt_user, sizeof(cfg->mqtt_user), "%s", user);
+                                        snprintf(cfg->mqtt_pass, sizeof(cfg->mqtt_pass), "%s", pass);
+                                        snprintf(cfg->mqtt_client_id, sizeof(cfg->mqtt_client_id), "%s", cid);
+
+                                        if (pos + 32 <= pl_len) {
+                                            memcpy(cfg->device_secret, pl + pos, 32);
+                                            pos += 32;
+                                        }
+                                        if (pos + 2 <= pl_len) {
+                                            cfg->session_epoch = ((uint16_t)pl[pos] << 8) | pl[pos + 1];
+                                            pos += 2;
+                                        } else if (cfg->session_epoch == 0) {
+                                            cfg->session_epoch = 1;
+                                        }
+
+                                        uint8_t mac[6];
+                                        esp_read_mac(mac, ESP_MAC_WIFI_STA);
+                                        snprintf(cfg->device_id, sizeof(cfg->device_id), "%02X%02X%02X%02X%02X%02X",
+                                                 mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+                                        config_manager_save(cfg);
+                                        free(cfg);
+                                        parse_ok = true;
+                                        ESP_LOGI(TAG, "SET_CLOUD_CONFIG saved: host=%s port=%u user=%s tls=%d",
+                                                 host, port, user, (flags & 0x01) ? 1 : 0);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (pt_buf != NULL) free(pt_buf);
+
+                uint8_t resp_res = parse_ok ? 0x00 : 0x01;
+                uint8_t tx_buf[64];
+                uint16_t tx_len = ble_frame_build_resp(BLE_CMD_SET_CLOUD_CONFIG, rx_frame.seq, resp_res,
+                                                       &resp_res, 1, tx_buf);
+                struct os_mbuf *om = ble_hs_mbuf_from_flat(tx_buf, tx_len);
+                ble_gatts_notify_custom(conn_handle, tx_handle, om);
             } else if (rx_frame.cmd == 0x04 && rx_frame.type == 0x01) { // CONNECT_WIFI REQUEST
                 ESP_LOGI(TAG, "Received CONNECT_WIFI (0x04) Request");
                 char wifi_ssid[33] = {0};
                 char wifi_pass[65] = {0};
                 bool got_creds = false;
-                
-                if (rx_frame.len > 0) {
-                    uint8_t s_len = rx_frame.payload[0];
-                    if (s_len < sizeof(wifi_ssid) && rx_frame.len > 1 + s_len) {
-                        memcpy(wifi_ssid, &rx_frame.payload[1], s_len);
-                        
+
+                uint8_t *pt_buf = NULL;
+                const uint8_t *pl = rx_frame.payload;
+                uint16_t pl_len = rx_frame.len;
+
+                // Try AES-GCM decrypt under g_session_key: [nonce(12) | ciphertext | tag(16)] (Section 2 Step 5)
+                if (rx_frame.len >= 28) {
+                    uint16_t cipher_len = rx_frame.len - 28;
+                    pt_buf = malloc(cipher_len + 1);
+                    if (pt_buf != NULL) {
+                        const uint8_t *iv = rx_frame.payload;
+                        const uint8_t *ct = rx_frame.payload + 12;
+                        const uint8_t *tag = rx_frame.payload + 12 + cipher_len;
+                        if (crypto_aes_gcm_decrypt(g_session_key, iv, ct, cipher_len, NULL, 0, tag, pt_buf)) {
+                            pl = pt_buf;
+                            pl_len = cipher_len;
+                            ESP_LOGI(TAG, "CONNECT_WIFI decrypted successfully (pt_len=%u)", pl_len);
+                        } else {
+                            free(pt_buf);
+                            pt_buf = NULL;
+                        }
+                    }
+                }
+
+                if (pl_len > 0) {
+                    uint8_t s_len = pl[0];
+                    if (s_len < sizeof(wifi_ssid) && pl_len > 1 + s_len) {
+                        memcpy(wifi_ssid, &pl[1], s_len);
+
                         // Check for macAddress (6 bytes)
                         uint16_t pass_len_offset = 1 + s_len + 6;
-                        if (rx_frame.len > pass_len_offset) {
-                            uint8_t p_len = rx_frame.payload[pass_len_offset];
-                            if (p_len < sizeof(wifi_pass) && rx_frame.len >= pass_len_offset + 1 + p_len) {
-                                memcpy(wifi_pass, &rx_frame.payload[pass_len_offset + 1], p_len);
+                        if (pl_len > pass_len_offset) {
+                            uint8_t p_len = pl[pass_len_offset];
+                            if (p_len < sizeof(wifi_pass) && pl_len >= pass_len_offset + 1 + p_len) {
+                                memcpy(wifi_pass, &pl[pass_len_offset + 1], p_len);
                                 got_creds = true;
                             }
                         }
                     }
                 }
+                if (pt_buf != NULL) free(pt_buf);
                 
                 if (got_creds) {
                     ESP_LOGI(TAG, "Configuring Wi-Fi -> SSID: '%s'", wifi_ssid);
@@ -413,11 +591,27 @@ static int gatt_svr_chr_access(uint16_t conn_handle, uint16_t attr_handle,
                     struct os_mbuf *om = ble_hs_mbuf_from_flat(tx_buf, tx_len);
                     ble_gatts_notify_custom(conn_handle, tx_handle, om);
                 }
+            } else if ((rx_frame.cmd == BLE_CMD_UNCLAIM ||
+                        rx_frame.cmd == BLE_CMD_SERVER_DISCONNECT ||
+                        rx_frame.cmd == BLE_CMD_FACTORY_RESET ||
+                        rx_frame.cmd == BLE_CMD_WIFI_RESET) &&
+                       (rx_frame.type == BLE_MSG_TYPE_REQ || rx_frame.type == BLE_MSG_TYPE_CMD)) {
+                ESP_LOGW(TAG, "BLE Reset/Unclaim CMD 0x%02X received (seq=%u)! Performing factory reset...",
+                         rx_frame.cmd, rx_frame.seq);
+                uint8_t tx_buf[64];
+                uint8_t ok_res = 0x00;
+                uint16_t tx_len = ble_frame_build_resp(rx_frame.cmd, rx_frame.seq, 0x00, &ok_res, 1, tx_buf);
+                struct os_mbuf *om = ble_hs_mbuf_from_flat(tx_buf, tx_len);
+                ble_gatts_notify_custom(conn_handle, tx_handle, om);
+                config_manager_reset();
+                ble_server_set_claimed(false);
+                xTaskCreate(delayed_restart_task, "restart_task", 2048, NULL, 5, NULL);
             }
         } else {
-            ESP_LOGW(TAG, "Failed to parse incoming BLE frame (len=%d) (cmd=0x%02X)", len, rx_frame.cmd);
+            ESP_LOGW(TAG, "Failed to parse incoming BLE frame (len=%u)", (unsigned)len);
         }
         free(rx_buf);
+        }
     }
     return 0;
 }
@@ -453,6 +647,7 @@ static int ble_server_gap_event(struct ble_gap_event *event, void *arg)
     switch (event->type) {
     case BLE_GAP_EVENT_CONNECT:
         ESP_LOGI(TAG, "Peripheral connected; status=%d", event->connect.status);
+        s_ble_rx_len = 0;
         if (event->connect.status == 0) {
             conn_handle = event->connect.conn_handle;
             s_is_app_connected = true;
@@ -467,6 +662,7 @@ static int ble_server_gap_event(struct ble_gap_event *event, void *arg)
     case BLE_GAP_EVENT_DISCONNECT:
         ESP_LOGI(TAG, "Peripheral disconnected; reason=%d", event->disconnect.reason);
         s_is_app_connected = false;
+        s_ble_rx_len = 0;
         
         gateway_config_t config;
         config_manager_load(&config);
@@ -517,6 +713,10 @@ void ble_server_start_adv(void)
     if (s_is_claimed) {
         ESP_LOGI(TAG, "Gateway is claimed. BLE peripheral advertising is disabled.");
         ble_gap_adv_stop();
+        return;
+    }
+
+    if (ble_gap_adv_active()) {
         return;
     }
 

@@ -17,7 +17,7 @@ import subprocess
 import sys
 import zipfile
 
-VERSION = "V2.1.3"
+VERSION = "V2.1.5"
 
 VARIANTS = [
     {
@@ -128,8 +128,8 @@ def archive_old_outputs(root_dir, current_version):
 
         for item in os.listdir(folder_path):
             item_path = os.path.join(folder_path, item)
-            # Only move folders that are versions and not current version (keep V2.1.2 test build alongside V2.1.3 release build)
-            if os.path.isdir(item_path) and item not in (current_version, "V2.1.2"):
+            # Only move folders that are versions and not current version (keep V2.1.4 test build alongside V2.1.5 release build)
+            if os.path.isdir(item_path) and item not in (current_version, "V2.1.4"):
                 target_dest = os.path.join(target_model_arch, item)
                 if os.path.exists(target_dest):
                     shutil.rmtree(target_dest)
