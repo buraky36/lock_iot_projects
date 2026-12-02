@@ -1,0 +1,8 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "12401598E42A") (type "Altium Designer") (uri "C:/Users/hp/Desktop/BARFAS/lock_iot_projects/myProjects/2_Smart_Gateway/Hardware/REV1.1/12401598E42A.PcbLib") (options "") (descr ""))
+	(lib (name "Smart_Gateway_Rev1.0") (type "Altium Designer") (uri "C:/Users/hp/Desktop/BARFAS/lock_iot_projects/myProjects/2_Smart_Gateway/Hardware/REV1.1/Smart_Gateway_Rev1.0.PcbLib") (options "") (descr ""))
+	(lib (name "Smart_Gateway_Rev1.0_2") (type "Altium Designer") (uri "C:/Users/hp/Desktop/BARFAS/lock_iot_projects/myProjects/2_Smart_Gateway/Hardware/REV1.1/Smart_Gateway_Rev1.0_2.PcbLib") (options "") (descr ""))
+	(lib (name "OK0110_Motorized_Door_Lock_V2.0") (type "Altium Designer") (uri "${KIPRJMOD}/OK0110_Motorized_Door_Lock_V2.0.PcbLib") (options "") (descr ""))
+	(lib (name "SamacSys") (type "Altium Designer") (uri "${KIPRJMOD}/SamacSys.PcbLib") (options "") (descr ""))
+)
