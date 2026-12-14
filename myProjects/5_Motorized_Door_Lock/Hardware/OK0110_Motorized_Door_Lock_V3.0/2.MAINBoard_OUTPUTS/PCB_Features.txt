@@ -1,0 +1,21 @@
+PCB FABRICATION SPECIFICATION
+================================================================
+- Layer Count:          4 Layers (L1: TOP, L2: G1, L3: G2, L4: BOTTOM)
+- Material:             FR-4, TG135 (RoHS Compliant)
+- Finished Thickness:   1.6 mm ±10%
+- Stackup:              JLCPCB Standard Stackup "JLC04161H-7628"
+                        - Top Copper (L1):     1 oz (0.035 mm)
+                        - Prepreg (7628 x 1):  0.2104 mm (Dk = 4.4)
+                        - Inner Copper (L2):   0.5 oz (0.0152 mm)
+                        - Core (FR-4):         1.065 mm (Dk = 4.6)
+                        - Inner Copper (L3):   0.5 oz (0.0152 mm)
+                        - Prepreg (7628 x 1):  0.2104 mm (Dk = 4.4)
+                        - Bottom Copper (L4):  1 oz (0.035 mm)
+- Surface Finish:       OSP
+- Solder Mask:          Green, Both Sides (LPI, Dk = 3.8)
+- Silkscreen:           White, Both Sides
+- Via Covering:         Plugged
+- Via Plating Method:   Horizontal Electroless Copper Plating
+- Castellated Holes:    YES
+- Electrical Test:      100% Netlist / Flying Probe Test Required
+

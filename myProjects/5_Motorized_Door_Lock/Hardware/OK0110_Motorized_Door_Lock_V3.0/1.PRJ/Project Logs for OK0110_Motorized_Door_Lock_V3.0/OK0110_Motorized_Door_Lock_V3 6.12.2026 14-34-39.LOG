@@ -1,0 +1,13 @@
+Change Component Footprint: Designator=J6 Old Footprint=HARWIN_M50-3530642 New Footprint=PIN_HEADER_MALE_TH_1x6_2.0mm
+Change Component Comment : Designator=J6 Old Comment=M50-3530642 New Comment=2355172-6
+Change component parameters: Designator = "J6" ("J6"); Footprint = "HARWIN_M50-3530642"; UniqueID = "\GVYJZGZZ\CTOYKZAO" ("\GVYJZGZZ\CTOYKZAO")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "TE Connectivity AMP Connectors"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "2355172-6"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = ""; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Supplier 1"; Value = "DIGIKEY"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Supplier 2"; Value = "MOUSER"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Supplier 3"; Value = "OZDISAN"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Supplier Part Number 1"; Value = "L-KLS1-207-1-05-S"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Supplier Part Number 2"; Value = "571-2355172-5"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Supplier Part Number 3"; Value = ""; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "2355172-6"; VariantName = "[No Variations]"

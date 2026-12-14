@@ -1,0 +1,5 @@
+DRC Rules Export File for PCB: C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock__Touch_V1.1.PcbDoc
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion|Scope=Board|Minimum=0.00
+RuleKind=Width|RuleName=Width|Scope=Board|Minimum=10.00
+RuleKind=Clearance|RuleName=Clearance|Scope=Board|Minimum=5.91
+RuleKind=ShortCircuit|RuleName=ShortCircuit|Scope=Board|Allowed=0

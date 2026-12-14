@@ -1,0 +1,15 @@
+Removed Member From Class: ClassName=U_BLE_Module Member=C58
+Removed Member From Class: ClassName=U_BLE_Module Member=C63
+Removed Member From Class: ClassName=U_BLE_Module Member=R59
+Change Component Designator: OldDesignator=C58 NewDesignator=C67
+Change Component Designator: OldDesignator=C63 NewDesignator=C68
+Change Component Designator: OldDesignator=R59 NewDesignator=R68
+Change Component Designator: OldDesignator=U13 NewDesignator=U16
+Change Net Name : Old Net Name=NetR59_2 New Net Name=NetR68_2
+Added Pin To Net: NetName=NetR59_2 Pin=R59-2
+Added Pin To Net: NetName=NetR59_2 Pin=U1-27
+Added Pin To Net: NetName=NetR59_2 Pin=U13-4
+Added Net: Name=NetR59_2
+Added Member To Class: ClassName=U_BLE_Module Member=Component C67 CC0402KRX5R6BB105
+Added Member To Class: ClassName=U_BLE_Module Member=Component C68 AC0402KRX7R9BB104
+Added Member To Class: ClassName=U_BLE_Module Member=Component R68 CQ02WGF1003TCE

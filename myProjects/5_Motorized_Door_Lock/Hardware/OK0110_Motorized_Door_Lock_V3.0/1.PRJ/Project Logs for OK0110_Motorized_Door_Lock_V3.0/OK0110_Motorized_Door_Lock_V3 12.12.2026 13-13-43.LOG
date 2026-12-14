@@ -1,0 +1,16 @@
+Removed Pin From Net: NetName=+VBAT Pin=J3-1
+Removed Pin From Net: NetName=GND Pin=U4-11
+Removed Pin From Net: NetName=GND Pin=U4-12
+Removed Pin From Net: NetName=GND Pin=U4-13
+Added Component: Designator=SW2(SW_GPTS203212B_CWI)
+Add component (AddParameter): Name = "Copyright"; Value = "Copyright (C) 2026 Ultra Librarian. All rights reserved."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer_Name"; Value = "CW Industries"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer_Part_Number"; Value = "GPTS203212B"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "RefDes"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Type"; Value = "Pushbutton Switches"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=+VBAT Pin=SW2-2
+Added Pin To Net: NetName=NetJ3_1 Pin=J3-1
+Added Pin To Net: NetName=NetJ3_1 Pin=SW2-1
+Added Net: Name=NetJ3_1
+Added Member To Class: ClassName=MAIN Member=Component R48 CQ02WGJ0220TCE
+Added Member To Class: ClassName=MAIN Member=Component SW2 GPTS203212B

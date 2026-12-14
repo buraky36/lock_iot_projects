@@ -1,0 +1,22 @@
+Removed Pin From Net: NetName=M1 Pin=J2-1
+Removed Pin From Net: NetName=GND Pin=J2-2
+Removed Pin From Net: NetName=+VSYS Pin=J2-5
+Removed Pin From Net: NetName=M2 Pin=J2-6
+Removed Member From Class: ClassName=MAIN Member=C67
+Removed Member From Class: ClassName=MAIN Member=C68
+Removed Member From Class: ClassName=MAIN Member=R68
+Removed Member From Class: ClassName=MAIN Member=U16
+Change Component Footprint: Designator=J2 Old Footprint=CONN_S6B-ZR-SM4A-TF_JST New Footprint=JST_S2B-ZR-SM4A-TF
+Change component parameters: Designator = "J2" ("J2"); Footprint = "CONN_S6B-ZR-SM4A-TF_JST"; UniqueID = "\AIKBVVQL" ("\AIKBVVQL")
+Change component parameters (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/S2B-ZR-SM4A-TF/JST/view-part/?ref=eda"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "MF"; Value = "Hong Cheng"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "MP"; Value = "HC-ZH1.5-6PWT"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "None"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/S2B-ZR-SM4A-TF/JST/view-part/?ref=snap"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Pin To Net: NetName=M2 Pin=J2-1
+Added Pin To Net: NetName=M1 Pin=J2-2
+Added Member To Class: ClassName=MAIN Member=Component C58 CC0402KRX5R6BB105
+Added Member To Class: ClassName=MAIN Member=Component C63 AC0402KRX7R9BB104
+Added Member To Class: ClassName=MAIN Member=Component R59 CQ02WGF1003TCE
+Added Member To Class: ClassName=MAIN Member=Component U13 AP22814AW5-7

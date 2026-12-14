@@ -1,0 +1,113 @@
+Removed Parameter 0V Battery Charge:- from Part U5
+Removed Parameter AddInBom:yes from Part U5
+Removed Parameter Availability:Unavailable from Part U4
+Removed Parameter Balance Current:- from Part U5
+Removed Parameter Battery Temperature Detection:Not supported from Part U5
+Removed Parameter Charge Current - Max:- from Part U5
+Removed Parameter Charging Saturation Voltage:8.4V from Part U5
+Removed Parameter Check_prices:https://www.snapeda.com/parts/TPS62902RPJR/Texas+Instruments/view-part/?ref=eda from Part U3
+Removed Parameter ConvertToPcb:yes from Part U5
+Removed Parameter Copyright:Copyright (C) 2025 Ultra Librarian. All rights reserved. from Part D1
+Removed Parameter Copyright:Copyright (C) 2025 Ultra Librarian. All rights reserved. from Part D2
+Removed Parameter Copyright:Copyright (C) 2025 Ultra Librarian. All rights reserved. from Part D3
+Removed Parameter Copyright:Copyright (C) 2025 Ultra Librarian. All rights reserved. from Part D4
+Removed Parameter Copyright:Copyright (C) 2026 Ultra Librarian. All rights reserved. from Part L1
+Removed Parameter Current:2A from Part D1
+Removed Parameter Current:2A from Part D2
+Removed Parameter Current:2A from Part D3
+Removed Parameter Current:2A from Part D4
+Removed Parameter Current:12A from Part L1
+Removed Parameter Datasheet:https://item.szlcsc.com/datasheet/CN3302/582679.html from Part U5
+Removed Parameter End-Off Voltage:- from Part U5
+Removed Parameter Features:Overcurrent Protection;Constant voltage charging;Constant current charging;Automatic recharge;Charge termination;Programmable charging current;Under-voltage lockout from Part U5
+Removed Parameter FootprintName:SOP-8_L4.9-W3.9-P1.27-LS6.0-BL from Part U5
+Removed Parameter Interface:- from Part U5
+Removed Parameter JLCPCB Part Class:Extended Part from Part U5
+Removed Parameter LCSC Part Name:PFM???????????????? from Part U5
+Removed Parameter Manufacturer_Name:Coilcraft from Part L1
+Removed Parameter Manufacturer_Name:Nexperia from Part D1
+Removed Parameter Manufacturer_Name:Nexperia from Part D2
+Removed Parameter Manufacturer_Name:Nexperia from Part D3
+Removed Parameter Manufacturer_Name:Nexperia from Part D4
+Removed Parameter Manufacturer_Part_Number:PMEG4020ER,115 from Part D1
+Removed Parameter Manufacturer_Part_Number:PMEG4020ER,115 from Part D2
+Removed Parameter Manufacturer_Part_Number:PMEG4020ER,115 from Part D3
+Removed Parameter Manufacturer_Part_Number:PMEG4020ER,115 from Part D4
+Removed Parameter Manufacturer_Part_Number:XGL4020-102MEC from Part L1
+Removed Parameter ManufacturerPart:CN3302 from Part U5
+Removed Parameter MF: from Part U4
+Removed Parameter MF:Texas Instruments from Part U3
+Removed Parameter ModelId:9e479aa4755a4392b89c401224ad1275 from Part U5
+Removed Parameter ModelName:SOP-8_L4.9-W3.9-P1.27-LS6.0-BL-1 from Part U5
+Removed Parameter ModelTransform:192.913,236.22,0,0,0,0,-0.393,2.749,0 from Part U5
+Removed Parameter MP:BQ29200DRBR from Part U4
+Removed Parameter MP:TPS62902RPJR from Part U3
+Removed Parameter Number of Cells:2 from Part U5
+Removed Parameter Operating Temperature:-40?~+85? from Part U5
+Removed Parameter Price:None from Part U4
+Removed Parameter SnapEDA_Link:https://www.snapeda.com/parts/TPS62902RPJR/Texas+Instruments/view-part/?ref=snap from Part U3
+Removed Parameter Supplier 1:* from Part D5
+Removed Parameter Supplier 1:* from Part D6
+Removed Parameter Supplier 1:DIGIKEY from Part Q2
+Removed Parameter Supplier 1:DIGIKEY from Part Q3
+Removed Parameter Supplier 1:DIGIKEY from Part Q4
+Removed Parameter Supplier 1:DIGIKEY from Part Q6
+Removed Parameter Supplier 2:* from Part D5
+Removed Parameter Supplier 2:* from Part D6
+Removed Parameter Supplier 2:MOUSER from Part Q2
+Removed Parameter Supplier 2:MOUSER from Part Q3
+Removed Parameter Supplier 2:MOUSER from Part Q4
+Removed Parameter Supplier 2:MOUSER from Part Q6
+Removed Parameter Supplier 3:OZDISAN from Part D5
+Removed Parameter Supplier 3:OZDISAN from Part D6
+Removed Parameter Supplier 3:OZDISAN from Part Q2
+Removed Parameter Supplier 3:OZDISAN from Part Q3
+Removed Parameter Supplier 3:OZDISAN from Part Q4
+Removed Parameter Supplier 3:OZDISAN from Part Q6
+Removed Parameter Supplier Footprint:SOP-8 from Part U5
+Removed Parameter Supplier Part Number 1:2N7002ET1GOSCT-ND from Part Q3
+Removed Parameter Supplier Part Number 1:2N7002ET1GOSCT-ND from Part Q6
+Removed Parameter Supplier Part Number 1:* from Part D5
+Removed Parameter Supplier Part Number 1:* from Part D6
+Removed Parameter Supplier Part Number 1:DMP3056L-7DICT-ND from Part Q2
+Removed Parameter Supplier Part Number 1:DMP3056L-7DICT-ND from Part Q4
+Removed Parameter Supplier Part Number 2:621-DMP3056L-7 from Part Q2
+Removed Parameter Supplier Part Number 2:621-DMP3056L-7 from Part Q4
+Removed Parameter Supplier Part Number 2:863-2N7002ET1G from Part Q3
+Removed Parameter Supplier Part Number 2:863-2N7002ET1G from Part Q6
+Removed Parameter Supplier Part Number 2:* from Part D5
+Removed Parameter Supplier Part Number 2:* from Part D6
+Removed Parameter Supplier Part Number 3:2N7002ET1G from Part Q3
+Removed Parameter Supplier Part Number 3:2N7002ET1G from Part Q6
+Removed Parameter Supplier Part Number 3:DMP3056L-7 from Part Q2
+Removed Parameter Supplier Part Number 3:DMP3056L-7 from Part Q4
+Removed Parameter Supplier Part Number 3:LTST-C190KRKT from Part D6
+Removed Parameter Supplier Part Number 3:LTST-C190TGKT from Part D5
+Removed Parameter Supplier:LCSC from Part U5
+Removed Parameter SupplierPart:C559039 from Part U5
+Removed Parameter Supply Current (Iq):2uA from Part U5
+Removed Parameter Symbol:CN3302 from Part U5
+Removed Parameter The Chip Type:Charging IC from Part U5
+Removed Parameter Tolerance:%0.1 from Part R23
+Removed Parameter Tolerance:%0.1 from Part R27
+Removed Parameter Tolerance:%0.1 from Part R70
+Removed Parameter Tolerance:%0.5 from Part R11
+Removed Parameter Tolerance:%0.5 from Part R69
+Removed Parameter Tolerance:%1 from Part R14
+Removed Parameter Type of Battery:Lithium Battery from Part U5
+Removed Parameter Voltage - Supply:2.75V~6.5V from Part U5
+Added Parameter Manufacturer Part Number=BQ29200DRBR to Part U4
+Added Parameter Manufacturer Part Number=CN3302 to Part U5
+Added Parameter Manufacturer Part Number=PMEG4020ER,115 to Part D1
+Added Parameter Manufacturer Part Number=PMEG4020ER,115 to Part D2
+Added Parameter Manufacturer Part Number=PMEG4020ER,115 to Part D3
+Added Parameter Manufacturer Part Number=PMEG4020ER,115 to Part D4
+Added Parameter Manufacturer Part Number=TPS62902RPJR to Part U3
+Added Parameter Manufacturer Part Number=XGL4020-102MEC to Part L1
+Added Parameter Manufacturer=Coilcraft to Part L1
+Added Parameter Manufacturer=Nexperia to Part D1
+Added Parameter Manufacturer=Nexperia to Part D2
+Added Parameter Manufacturer=Nexperia to Part D3
+Added Parameter Manufacturer=Nexperia to Part D4
+Added Parameter Manufacturer=Texas Instruments to Part U3
+Added Parameter Manufacturer=Texas Instruments to Part U4

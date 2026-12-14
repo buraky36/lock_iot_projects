@@ -1,0 +1,314 @@
+Change Component Footprint: Designator=C62 Old Footprint=CAP_0603 New Footprint=CAP_0402
+Change Component Comment : Designator=L8 Old Comment=HCL1608-27NJ-N New Comment=LQG15HS27NJ02D
+Change Component Comment : Designator=L10 Old Comment=HCL1608-27NJ-N New Comment=LQG15HS27NJ02D
+Change Component Comment : Designator=L5 Old Comment=HCL1608-39NJ-N New Comment=LQG15HN39NJ02D
+Change Component Comment : Designator=L9 Old Comment=HCL1608-68NJ-N New Comment=LQG15HS68NJ02D
+Change Component Comment : Designator=J2 Old Comment=HC-ZH1.5-6PWT New Comment=HC-ZH1.5-2PWT
+Change Component Comment : Designator=L6 Old Comment=LQG18HH18NJ00D New Comment=LQW15AN18NG00D
+Change Component Comment : Designator=L7 Old Comment=LQG18HH18NJ00D New Comment=LQW15AN18NG00D
+Change Component Comment : Designator=L4 Old Comment=LQW18AN56NG00D New Comment=LQG15HS56NJ02D
+Change component parameters: Designator = "C34" ("C34"); Footprint = "CAP_0402"; UniqueID = "\AQXBIVDV\GSRUOAMJ" ("\AQXBIVDV\GSRUOAMJ")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "YAGEO"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "CC0402JRNPO9BN471"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "470pF"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Voltage"; Value = "50V"; VariantName = "[No Variations]"
+Change component parameters: Designator = "C39" ("C39"); Footprint = "CAP_0402"; UniqueID = "\AQXBIVDV\MZGZQBOO" ("\AQXBIVDV\MZGZQBOO")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "YAGEO"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "CC0402DRNPO9BN7R5"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "7.5pF"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Voltage"; Value = "50V"; VariantName = "[No Variations]"
+Change component parameters: Designator = "C40" ("C40"); Footprint = "CAP_0402"; UniqueID = "\AQXBIVDV\HRDCGCOP" ("\AQXBIVDV\HRDCGCOP")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Murata Electronics"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "GRM1555C1H4R7CA01D"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "4.7pF"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Voltage"; Value = "50V"; VariantName = "[No Variations]"
+Change component parameters: Designator = "C42" ("C42"); Footprint = "CAP_0402"; UniqueID = "\AQXBIVDV\WLAONWWY" ("\AQXBIVDV\WLAONWWY")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Murata Electronics"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "GRM1555C1H4R7CA01D"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "4.7pF"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Voltage"; Value = "50V"; VariantName = "[No Variations]"
+Change component parameters: Designator = "C61" ("C61"); Footprint = "CAP_0402"; UniqueID = "\GVYJZGZZ\ZHHOVPYK" ("\GVYJZGZZ\ZHHOVPYK")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Samsung Electro-Mechanics"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "CL05A106MP5NUNC"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "10uF"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Voltage"; Value = "10V"; VariantName = "[No Variations]"
+Change component parameters: Designator = "C66" ("C66"); Footprint = "CAP_0402"; UniqueID = "\HPQXPSGW\TZROCOTX" ("\HPQXPSGW\TZROCOTX")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Samsung Electro-Mechanics"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "CL05A106MP5NUNC"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "10uF"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Voltage"; Value = "10V"; VariantName = "[No Variations]"
+Change component parameters: Designator = "J3" ("J3"); Footprint = "CONN_532610001-SD_03_MOL"; UniqueID = "\APTFKXLN" ("\APTFKXLN")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Hong Cheng"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "HC-MX1.25-3PWT"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Change component parameters: Designator = "R4" ("R4"); Footprint = "RES_0402"; UniqueID = "\FMASATLW\TBRUINVE" ("\FMASATLW\TBRUINVE")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "ROYALOHM"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "CQ02WGJ0102TCE"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "1K"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R6" ("R6"); Footprint = "RES_0402"; UniqueID = "\FMASATLW\JOBCGRRE" ("\FMASATLW\JOBCGRRE")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "ROYALOHM"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "CQ02WGJ0102TCE"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "1K"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R9" ("R9"); Footprint = "RES_0402"; UniqueID = "\DQDAFQON\GVJVQYNC" ("\DQDAFQON\GVJVQYNC")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "ROYALOHM"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "CQ02WGJ0102TCE"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "1K"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R10" ("R10"); Footprint = "RES_0402"; UniqueID = "\DQDAFQON\OKGPQPHB" ("\DQDAFQON\OKGPQPHB")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "YAGEO"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "RT0402BRD072K2L"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "2.2K"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R11" ("R11"); Footprint = "RES_0402"; UniqueID = "\DAVRYNAP\NQVZHGGE" ("\DAVRYNAP\NQVZHGGE")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "ROYALOHM"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "TC0250D4702TCC"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "47K"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R14" ("R14"); Footprint = "RES_0402"; UniqueID = "\DAVRYNAP\TQYUABIK" ("\DAVRYNAP\TQYUABIK")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "PANASONIC(EUROPE)"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "ERJ2RKF1001X"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "1K"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R23" ("R23"); Footprint = "RES_0402"; UniqueID = "\DAVRYNAP\PZJELJAY" ("\DAVRYNAP\PZJELJAY")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "YAGEO"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "RT0402BRD072K2L"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "2.2K"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R27" ("R27"); Footprint = "RES_0402"; UniqueID = "\DAVRYNAP\MHQIGUKJ" ("\DAVRYNAP\MHQIGUKJ")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "YAGEO"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "RT0402BRD072K2L"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "2.2K"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R56" ("R56"); Footprint = "RES_0402"; UniqueID = "\GVYJZGZZ\AANWSBMN" ("\GVYJZGZZ\AANWSBMN")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "ROYALOHM"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "CQ02WGJ0102TCE"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "1K"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R69" ("R69"); Footprint = "RES_0402"; UniqueID = "\DAVRYNAP\QJCKLUIZ" ("\DAVRYNAP\QJCKLUIZ")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "ROYALOHM"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "TC0250D4702TCC"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "47K"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R70" ("R70"); Footprint = "RES_0402"; UniqueID = "\DAVRYNAP\ATPRRLDT" ("\DAVRYNAP\ATPRRLDT")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "ROYALOHM"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "TC0225B2202TCC"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "22K"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R66" ("R66"); Footprint = "RES_0402"; UniqueID = "\HPQXPSGW\NKXKCCRF" ("\HPQXPSGW\NKXKCCRF")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "YAGEO"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "RC0402FR-074K75L"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "4.75K"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R67" ("R67"); Footprint = "RES_0402"; UniqueID = "\HPQXPSGW\TUWDSVOK" ("\HPQXPSGW\TUWDSVOK")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "YAGEO"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "RC0402FR-074K75L"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "4.75K"; VariantName = "[No Variations]"
+Change component parameters: Designator = "L4" ("L4"); Footprint = "RES_0402"; UniqueID = "\AQXBIVDV\TZJISCET" ("\AQXBIVDV\TZJISCET")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "MURATA"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "LQG15HS56NJ02D"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "0402"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "56nH"; VariantName = "[No Variations]"
+Change component parameters: Designator = "L6" ("L6"); Footprint = "RES_0402"; UniqueID = "\AQXBIVDV\KXNSNCGE" ("\AQXBIVDV\KXNSNCGE")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "MURATA"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "LQW15AN18NG00D"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "0402"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "18nH"; VariantName = "[No Variations]"
+Change component parameters: Designator = "L7" ("L7"); Footprint = "RES_0402"; UniqueID = "\AQXBIVDV\NFTZNJNT" ("\AQXBIVDV\NFTZNJNT")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "MURATA"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "LQW15AN18NG00D"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "0402"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "18nH"; VariantName = "[No Variations]"
+Change component parameters: Designator = "L5" ("L5"); Footprint = "RES_0402"; UniqueID = "\AQXBIVDV\ETABPQIQ" ("\AQXBIVDV\ETABPQIQ")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "MURATA"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "LQG15HN39NJ02D"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "0402"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "39nH"; VariantName = "[No Variations]"
+Change component parameters: Designator = "L8" ("L8"); Footprint = "RES_0402"; UniqueID = "\AQXBIVDV\HACNWJIV" ("\AQXBIVDV\HACNWJIV")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "MURATA"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "LQG15HS27NJ02D"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "0402"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "27nH"; VariantName = "[No Variations]"
+Change component parameters: Designator = "L9" ("L9"); Footprint = "RES_0402"; UniqueID = "\AQXBIVDV\BMYYAKFA" ("\AQXBIVDV\BMYYAKFA")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "MURATA"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "LQG15HS68NJ02D"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "0402"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "68nH"; VariantName = "[No Variations]"
+Change component parameters: Designator = "L10" ("L10"); Footprint = "RES_0402"; UniqueID = "\AQXBIVDV\LNTVHBGA" ("\AQXBIVDV\LNTVHBGA")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "MURATA"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "LQG15HS27NJ02D"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "0402"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "27nH"; VariantName = "[No Variations]"
+Change component parameters: Designator = "HL1" ("HL1"); Footprint = "Plated_Hole_5.6x3.3mm"; UniqueID = "\ZLXHVMZP\MVQDBCBA" ("\ZLXHVMZP\MVQDBCBA")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "STD"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "PartNumber"; Value = "STD"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "PTH"; VariantName = "[No Variations]"
+Change component parameters: Designator = "HL2" ("HL2"); Footprint = "Plated_Hole_5.6x3.3mm"; UniqueID = "\ZLXHVMZP\PBXCWEZS" ("\ZLXHVMZP\PBXCWEZS")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "STD"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "PartNumber"; Value = "STD"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "PTH"; VariantName = "[No Variations]"
+Change component parameters: Designator = "HL3" ("HL3"); Footprint = "Plated_Hole_5.6x3.3mm"; UniqueID = "\ZLXHVMZP\DXAHSWHF" ("\ZLXHVMZP\DXAHSWHF")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "STD"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "PartNumber"; Value = "STD"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "PTH"; VariantName = "[No Variations]"
+Change component parameters: Designator = "J4" ("J4"); Footprint = "JST_BM06B-SRSS-TB(LF)(SN)"; UniqueID = "\ACBCHWMZ" ("\ACBCHWMZ")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "JST"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "BM06B-SRSS-TB(LF)(SN)"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "None"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Change component parameters: Designator = "U4" ("U4"); Footprint = "IC_DRV8601DRBT"; UniqueID = "\DAVRYNAP\DEYBXQWF" ("\DAVRYNAP\DEYBXQWF")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Texas Instruments"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "BQ29200DRBR"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "None"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Change component parameters: Designator = "U3" ("U3"); Footprint = "IC_TPS62902RPJR"; UniqueID = "\DAVRYNAP\ZWMQGCTH" ("\DAVRYNAP\ZWMQGCTH")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Texas Instruments"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "TPS62902RPJR"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "VQFN-HR-9 Texas Instruments"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Change component parameters: Designator = "U14" ("U14"); Footprint = "XCVR_ESP32-C6-MINI-1-N4"; UniqueID = "\GVYJZGZZ\KTTVXBZT" ("\GVYJZGZZ\KTTVXBZT")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Espressif Systems"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "ESP32-C6-MINI-1-N4"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "SMD-53 Espressif Systems"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Change component parameters: Designator = "D1" ("D1"); Footprint = "CFP3_SOD123W_NEX"; UniqueID = "\DAVRYNAP\HGAIWHKI" ("\DAVRYNAP\HGAIWHKI")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Nexperia"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "PMEG4020ER,115"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Voltage"; Value = "40V"; VariantName = "[No Variations]"
+Change component parameters: Designator = "D2" ("D2"); Footprint = "CFP3_SOD123W_NEX"; UniqueID = "\DAVRYNAP\LJDFMWQN" ("\DAVRYNAP\LJDFMWQN")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Nexperia"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "PMEG4020ER,115"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Voltage"; Value = "40V"; VariantName = "[No Variations]"
+Change component parameters: Designator = "D3" ("D3"); Footprint = "CFP3_SOD123W_NEX"; UniqueID = "\DAVRYNAP\BVGMQGBZ" ("\DAVRYNAP\BVGMQGBZ")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Nexperia"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "PMEG4020ER,115"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Voltage"; Value = "40V"; VariantName = "[No Variations]"
+Change component parameters: Designator = "D4" ("D4"); Footprint = "CFP3_SOD123W_NEX"; UniqueID = "\DAVRYNAP\RDOYCWTT" ("\DAVRYNAP\RDOYCWTT")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Nexperia"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "PMEG4020ER,115"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Voltage"; Value = "40V"; VariantName = "[No Variations]"
+Change component parameters: Designator = "D10" ("D10"); Footprint = "CFP3_SOD123W_NEX"; UniqueID = "\LCCSNHCZ" ("\LCCSNHCZ")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Nexperia"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "PMEG4020ER,115"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Voltage"; Value = "40V"; VariantName = "[No Variations]"
+Change component parameters: Designator = "L1" ("L1"); Footprint = "IND_XAL4020_4X4_COC"; UniqueID = "\DAVRYNAP\BLIBCLKU" ("\DAVRYNAP\BLIBCLKU")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Coilcraft"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "XGL4020-102MEC"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "1 µH"; VariantName = "[No Variations]"
+Change component parameters: Designator = "D5" ("D5"); Footprint = "LED_0603_GREEN"; UniqueID = "\DAVRYNAP\DSRIUEMH" ("\DAVRYNAP\DSRIUEMH")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "LITEON"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "LTST-C190TGKT"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "0603(1608 Metric)"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "GREEN"; VariantName = "[No Variations]"
+Change component parameters: Designator = "D6" ("D6"); Footprint = "LED_0603_RED"; UniqueID = "\DAVRYNAP\BRPPVFPG" ("\DAVRYNAP\BRPPVFPG")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "LITEON"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "LTST-C190KRKT"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "0603(1608 Metric)"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "RED"; VariantName = "[No Variations]"
+Change component parameters: Designator = "D11" ("D11"); Footprint = "SOT-457"; UniqueID = "\MYATYNXJ" ("\MYATYNXJ")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Nexperia USA Inc."; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "IP4234CZ6,125"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "SOT-457"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "5.5V"; VariantName = "[No Variations]"
+Change component parameters: Designator = "D12" ("D12"); Footprint = "LED_0603_RED"; UniqueID = "\QULLRQOB" ("\QULLRQOB")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "LITEON"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "LTST-C190KRKT"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "0603(1608 Metric)"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "RED"; VariantName = "[No Variations]"
+Change component parameters: Designator = "FB1" ("FB1"); Footprint = "RES_0603"; UniqueID = "\FMASATLW\HMOXCEGY" ("\FMASATLW\HMOXCEGY")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "MURATA"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "BLM18AG102SN1D"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "0603 (1608 Metric)"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "1K @100Mhz"; VariantName = "[No Variations]"
+Change component parameters: Designator = "J1" ("J1"); Footprint = "TE_2355172-5"; UniqueID = "\FMASATLW\KGNNSBHV" ("\FMASATLW\KGNNSBHV")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "TE Connectivity AMP Connectors"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "2355172-5"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = ""; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "2355172-5"; VariantName = "[No Variations]"
+Change component parameters: Designator = "J6" ("J6"); Footprint = "PIN_HEADER_MALE_TH_1x6_2.0mm"; UniqueID = "\GVYJZGZZ\CTOYKZAO" ("\GVYJZGZZ\CTOYKZAO")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "TE Connectivity AMP Connectors"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "2355172-6"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = ""; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "2355172-6"; VariantName = "[No Variations]"
+Change component parameters: Designator = "Q1" ("Q1"); Footprint = "SOT23"; UniqueID = "\FMASATLW\LDDMMMQM" ("\FMASATLW\LDDMMMQM")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "On Semiconductor"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "2N7002ET1G"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "SOT-23"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "60V 0.26A"; VariantName = "[No Variations]"
+Change component parameters: Designator = "Q3" ("Q3"); Footprint = "SOT23"; UniqueID = "\DAVRYNAP\XNSYRMEC" ("\DAVRYNAP\XNSYRMEC")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "On Semiconductor"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "2N7002ET1G"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "SOT-23"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "60V 0.26A"; VariantName = "[No Variations]"
+Change component parameters: Designator = "Q6" ("Q6"); Footprint = "SOT23"; UniqueID = "\DAVRYNAP\DBRZJGBA" ("\DAVRYNAP\DBRZJGBA")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "On Semiconductor"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "2N7002ET1G"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "SOT-23"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "60V 0.26A"; VariantName = "[No Variations]"
+Change component parameters: Designator = "Q7" ("Q7"); Footprint = "SOT23"; UniqueID = "\GVYJZGZZ\ZSNRYKQS" ("\GVYJZGZZ\ZSNRYKQS")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Diodes Incorporated"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "MMBT3904-7-F"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "SOT23"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "40V 0.2A"; VariantName = "[No Variations]"
+Change component parameters: Designator = "Q8" ("Q8"); Footprint = "SOT23"; UniqueID = "\GVYJZGZZ\WOOFCZXU" ("\GVYJZGZZ\WOOFCZXU")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Diodes Incorporated"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "MMBT3904-7-F"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "SOT23"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "40V 0.2A"; VariantName = "[No Variations]"
+Change component parameters: Designator = "X1" ("X1"); Footprint = "XTAL_RT2012-32.768-12.5-20-EX"; UniqueID = "\FMASATLW\TAEQGIWF" ("\FMASATLW\TAEQGIWF")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "ABRACON"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "ABS06-127-32.768KHZ-T"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "2-SMD, No Lead"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "32.7680kHz"; VariantName = "[No Variations]"
+Change component parameters: Designator = "U15" ("U15"); Footprint = "XDCR_LIS3DHTR"; UniqueID = "\HPQXPSGW\OJGKJXLY" ("\HPQXPSGW\OJGKJXLY")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "STMicroelectronics"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "LIS3DHTR"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "LGA-16 STMicroelectronics"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Change component parameters: Designator = "J2" ("J2"); Footprint = "JST_S2B-ZR-SM4A-TF"; UniqueID = "\AIKBVVQL" ("\AIKBVVQL")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Hong Cheng"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "HC-ZH1.5-2PWT"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "None"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "HC-ZH1.5-2PWT"; VariantName = "[No Variations]"
+Change component parameters: Designator = "Q2" ("Q2"); Footprint = "SOT23"; UniqueID = "\DAVRYNAP\IBCDCOZF" ("\DAVRYNAP\IBCDCOZF")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Diodes Incorporated"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "DMP3056L-7"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "SOT23"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "30V 3A"; VariantName = "[No Variations]"
+Change component parameters: Designator = "Q4" ("Q4"); Footprint = "SOT23"; UniqueID = "\DAVRYNAP\GEBRYWPZ" ("\DAVRYNAP\GEBRYWPZ")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Diodes Incorporated"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "DMP3056L-7"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "SOT23"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "30V 3A"; VariantName = "[No Variations]"
+Change component parameters: Designator = "D7" ("D7"); Footprint = "LED_WS2812B2020"; UniqueID = "\VQPNEEPV\GGSBFICH" ("\VQPNEEPV\GGSBFICH")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "WorldSemi"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "WS2812B2020"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "2020"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "WS2812B2020"; VariantName = "[No Variations]"
+Change component parameters: Designator = "D8" ("D8"); Footprint = "LED_WS2812B2020"; UniqueID = "\VQPNEEPV\JXWROECS" ("\VQPNEEPV\JXWROECS")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "WorldSemi"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "WS2812B2020"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "2020"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "WS2812B2020"; VariantName = "[No Variations]"
+Change component parameters: Designator = "D9" ("D9"); Footprint = "LED_WS2812B2020"; UniqueID = "\VQPNEEPV\TCCIMHXQ" ("\VQPNEEPV\TCCIMHXQ")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "WorldSemi"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "WS2812B2020"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "2020"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "WS2812B2020"; VariantName = "[No Variations]"
+Change component parameters: Designator = "Y1" ("Y1"); Footprint = "ABM810000MHZ12D2W"; UniqueID = "\AQXBIVDV\HYVFIXKL" ("\AQXBIVDV\HYVFIXKL")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "JGHC"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "S3226000151040"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "26.000Mhz"; VariantName = "[No Variations]"
+Change component parameters: Designator = "U1" ("U1"); Footprint = "QFPN_072CBU6_STM"; UniqueID = "\FMASATLW\BIHFMHFG" ("\FMASATLW\BIHFMHFG")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "STMicroelectronics"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "STM32L072CBU6"; VariantName = "[No Variations]"
+Change component parameters: Designator = "SW2" ("SW2"); Footprint = "091029001"; UniqueID = "\XBKJXFTQ" ("\XBKJXFTQ")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "EAO"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "09.10290.01"; VariantName = "[No Variations]"
+Change component parameters: Designator = "U2" ("U2"); Footprint = "SOP65P640X120-17N"; UniqueID = "\DQDAFQON\GFFYODEE" ("\DQDAFQON\GFFYODEE")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Texas Instruments"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "DRV8874PWPR"; VariantName = "[No Variations]"
+Change component parameters: Designator = "U7" ("U7"); Footprint = "QFN50P300X300X80-17N-D"; UniqueID = "\AQXBIVDV\VFGMYCFL" ("\AQXBIVDV\VFGMYCFL")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Hope Microelectronics"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "CMT2300A-EQR"; VariantName = "[No Variations]"
+Change component parameters: Designator = "U10" ("U10"); Footprint = "SOP65P490X110-8N"; UniqueID = "\NJUMKRVX\PIPYBTVD" ("\NJUMKRVX\PIPYBTVD")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Diodes Incorporated"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "PAM8302AASCR"; VariantName = "[No Variations]"
+Change component parameters: Designator = "U8" ("U8"); Footprint = "QFN-16_L3.0-W3.0-P0.50-BL-EP2.0"; UniqueID = "\ZLXHVMZP\PBFHSPRM" ("\ZLXHVMZP\PBFHSPRM")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "AD Semiconductor"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "TS06"; VariantName = "[No Variations]"
+Change component parameters: Designator = "J7" ("J7"); Footprint = "USB-C-SMD_HANBO_MC-121-L119"; UniqueID = "\XHXORVFQ" ("\XHXORVFQ")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "HANBO(??)"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "MC-121-L119"; VariantName = "[No Variations]"
+Change component parameters: Designator = "U5" ("U5"); Footprint = "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL"; UniqueID = "\DAVRYNAP\VXDJCUCX" ("\DAVRYNAP\VXDJCUCX")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "CONSONANCE(????)"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "CN3302"; VariantName = "[No Variations]"

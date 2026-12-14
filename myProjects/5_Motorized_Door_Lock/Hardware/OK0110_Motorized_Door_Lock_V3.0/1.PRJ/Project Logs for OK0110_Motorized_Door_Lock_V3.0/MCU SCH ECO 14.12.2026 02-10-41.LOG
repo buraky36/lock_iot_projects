@@ -1,0 +1,35 @@
+Removed Parameter Copyright:Copyright (C) 2026 Ultra Librarian. All rights reserved. from Part U1
+Removed Parameter Datasheet:https://www.st.com/resource/en/datasheet/stm32l072v8.pdf from Part U1
+Removed Parameter Digi-Key_Part_Number_1:497-STM32L072CBU6-ND from Part U1
+Removed Parameter Manufacturer_Name:STMicroelectronics from Part U1
+Removed Parameter Manufacturer_Part_Number:STM32L072CBU6 from Part U1
+Removed Parameter RefDes:RefDes from Part U1
+Removed Parameter Supplier 1:DIGIKEY from Part J1
+Removed Parameter Supplier 1:DIGIKEY from Part Q1
+Removed Parameter Supplier 1:OZDISAN from Part FB1
+Removed Parameter Supplier 1:OZDISAN from Part X1
+Removed Parameter Supplier 2:DIGIKEY from Part FB1
+Removed Parameter Supplier 2:DIGIKEY from Part X1
+Removed Parameter Supplier 2:MOUSER from Part J1
+Removed Parameter Supplier 2:MOUSER from Part Q1
+Removed Parameter Supplier 3:MOUSER from Part FB1
+Removed Parameter Supplier 3:MOUSER from Part X1
+Removed Parameter Supplier 3:OZDISAN from Part J1
+Removed Parameter Supplier 3:OZDISAN from Part Q1
+Removed Parameter Supplier Part Number 1:2N7002ET1GOSCT-ND from Part Q1
+Removed Parameter Supplier Part Number 1:* from Part X1
+Removed Parameter Supplier Part Number 1:BLM18AG102SN1D from Part FB1
+Removed Parameter Supplier Part Number 1:L-KLS1-207-1-05-S from Part J1
+Removed Parameter Supplier Part Number 2:490-1015-2-ND from Part FB1
+Removed Parameter Supplier Part Number 2:571-2355172-5 from Part J1
+Removed Parameter Supplier Part Number 2:863-2N7002ET1G from Part Q1
+Removed Parameter Supplier Part Number 2:* from Part X1
+Removed Parameter Supplier Part Number 3:2N7002ET1G from Part Q1
+Removed Parameter Supplier Part Number 3:81-BLM11A102S from Part FB1
+Removed Parameter Supplier Part Number 3:* from Part J1
+Removed Parameter Supplier Part Number 3:RT2012-32.768-12.5-20-EX from Part X1
+Removed Parameter Tolerance:%5 from Part R4
+Removed Parameter Tolerance:%5 from Part R6
+Removed Parameter Type:Type from Part U1
+Added Parameter Manufacturer Part Number=STM32L072CBU6 to Part U1
+Added Parameter Manufacturer=STMicroelectronics to Part U1
