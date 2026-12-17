@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------------------------------------------------------------------
-NCDrill File Report For: OK0110_Motorized_Door_Lock_V3.0.PcbDoc   15.12.2026  00:21:19
+NCDrill File Report For: OK0110_Motorized_Door_Lock_V3.0.PcbDoc   17.12.2026  14:26:55
 ----------------------------------------------------------------------------------------------------------------------------------
 
 Layer Pair : TOP to BOTTOM
@@ -8,12 +8,11 @@ ASCII SlotHoles File : OK0110_Motorized_Door_Lock_V3.0-SlotHoles.TXT
 
 Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
 ----------------------------------------------------------------------------------------------------------------------------------
-T1      0.2mm (8mil)                                              Round             3         PTH        1.80mm (0.07inch)
-T2      0.3mm (12mil)                                             Round             494       PTH        874.03mm (34.41inch)
-T3      0.6mm (24mil)                                             Slot              4         PTH        38.14mm (1.50inch)
-T4      0.8mm (31mil)                                             Round             10        PTH        76.39mm (3.01inch)
-T5      0.9mm (35mil)                                             Round             5         PTH        8.00mm (0.31inch)
+T1      0.3mm (12mil)                                             Round             497       PTH        874.84mm (34.44inch)
+T2      0.6mm (24mil)                                             Slot              4         PTH        38.14mm (1.50inch)
+T3      0.8mm (31mil)                                             Round             10        PTH        76.39mm (3.01inch)
+T4      0.9mm (35mil)                                             Round             5         PTH        8.00mm (0.31inch)
 ----------------------------------------------------------------------------------------------------------------------------------
 Totals                                                                              516
 
-Total Processing Time (hh:mm:ss) : 00:00:01
+Total Processing Time (hh:mm:ss) : 00:00:00
