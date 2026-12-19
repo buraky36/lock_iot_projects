@@ -1,0 +1,12 @@
+Removed Pin From Net: NetName=GND Pin=U4-10
+Removed Pin From Net: NetName=GND Pin=U4-11
+Removed Pin From Net: NetName=GND Pin=U4-12
+Removed Pin From Net: NetName=GND Pin=U4-13
+Change Component Footprint: Designator=R11 Old Footprint=RES_0603 New Footprint=RES_0402
+Change Component Comment : Designator=R11 Old Comment=RES New Comment=TC0250D4702TCC
+Change Component Description : Designator=R11 Old Description=RES 0603 47K Ohms 1% 1/10W-S 100PPM New Description=RES.(1005) 0402 47k Ohms ±0.5% 1/16W ±50PPM/°C SMT
+Change component parameters: Designator = "R11" ("R11"); Footprint = "RES_0603"; UniqueID = "\DAVRYNAP\NQVZHGGE" ("\DAVRYNAP\NQVZHGGE")
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "ROYALOHM"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer Part Number"; Value = "TC0250D4702TCC"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Tolerance"; Value = "%0.5"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "47K"; VariantName = "[No Variations]"

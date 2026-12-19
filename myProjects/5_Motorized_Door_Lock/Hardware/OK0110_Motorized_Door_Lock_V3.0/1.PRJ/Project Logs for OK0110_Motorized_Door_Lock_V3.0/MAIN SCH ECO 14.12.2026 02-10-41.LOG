@@ -1,0 +1,65 @@
+Removed Parameter AddInBom:yes from Part J7
+Removed Parameter Arrow Part Number: from Part SW2
+Removed Parameter Arrow Price/Stock: from Part SW2
+Removed Parameter Availability:Unavailable from Part J4
+Removed Parameter Center Height:1.68mm from Part J7
+Removed Parameter Check_prices:https://www.snapeda.com/parts/S2B-ZR-SM4A-TF/JST/view-part/?ref=eda from Part J2
+Removed Parameter Connect-Disconnect Life:10,000 cycles from Part J7
+Removed Parameter Connector Type:Type-C from Part J7
+Removed Parameter ConvertToPcb:yes from Part J7
+Removed Parameter Copyright:Copyright (C) 2025 Ultra Librarian. All rights reserved. from Part D10
+Removed Parameter Current Rating-Power:5A from Part J7
+Removed Parameter Current:2A from Part D10
+Removed Parameter Datasheet Link:https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/496/series1k2_201004.pdf from Part SW2
+Removed Parameter Datasheet:https://item.szlcsc.com/datasheet/MC-121-L119/7280518.html from Part J7
+Removed Parameter FootprintName:USB-C-SMD_HANBO_MC-121-L119 from Part J7
+Removed Parameter Gender:Female from Part J7
+Removed Parameter Height:2.5mm from Part SW2
+Removed Parameter JLCPCB Part Class:Extended Part from Part J7
+Removed Parameter LCSC Part Name:Type-C ? ?? from Part J7
+Removed Parameter Manufacturer_Name:EAO from Part SW2
+Removed Parameter Manufacturer_Name:Nexperia from Part D10
+Removed Parameter Manufacturer_Part_Number:09.10290.01 from Part SW2
+Removed Parameter Manufacturer_Part_Number:PMEG4020ER,115 from Part D10
+Removed Parameter ManufacturerPart:MC-121-L119 from Part J7
+Removed Parameter MF: from Part J4
+Removed Parameter MF:Hong Cheng from Part J2
+Removed Parameter ModelId:a6c47a182ba4405a9ddfcab7e651b5bc from Part J7
+Removed Parameter ModelName:USB-C-SMD_HANBO_MC-121-L119 from Part J7
+Removed Parameter ModelTransform:351.9678,470.47146,0,0,0,0,0,-133.858,-35.433 from Part J7
+Removed Parameter Mounting Type:Surface Mount, Right Angle from Part J7
+Removed Parameter Mouser Part Number:123-09.10290.01 from Part SW2
+Removed Parameter Mouser Price/Stock:https://www.mouser.co.uk/ProductDetail/EAO/09.10290.01?qs=2pKMaj72wiH1g4B38TGGGA%3D%3D from Part SW2
+Removed Parameter MP:BM06B-SRSS-TB(LF)(SN) from Part J4
+Removed Parameter MP:HC-ZH1.5-6PWT from Part J2
+Removed Parameter Number of Contacts:16P from Part J7
+Removed Parameter Number of Ports:1 from Part J7
+Removed Parameter Operating Temperature:-40?~+85? from Part J7
+Removed Parameter Price:None from Part J4
+Removed Parameter Protocol Standard:USB 3.1 from Part J7
+Removed Parameter SnapEDA_Link:https://www.snapeda.com/parts/S2B-ZR-SM4A-TF/JST/view-part/?ref=snap from Part J2
+Removed Parameter Supplier 1:* from Part D12
+Removed Parameter Supplier 1:DIGIKEY from Part D11
+Removed Parameter Supplier 2:* from Part D12
+Removed Parameter Supplier 2:MOUSER from Part D11
+Removed Parameter Supplier 3:OZDISAN from Part D11
+Removed Parameter Supplier 3:OZDISAN from Part D12
+Removed Parameter Supplier Footprint:SMD from Part J7
+Removed Parameter Supplier Part Number 1:1727-4717-1-ND from Part D11
+Removed Parameter Supplier Part Number 1:* from Part D12
+Removed Parameter Supplier Part Number 2:771-IP4234CZ6125 from Part D11
+Removed Parameter Supplier Part Number 2:* from Part D12
+Removed Parameter Supplier Part Number 3:IP4234CZ6,125 from Part D11
+Removed Parameter Supplier Part Number 3:LTST-C190KRKT from Part D12
+Removed Parameter Supplier:LCSC from Part J7
+Removed Parameter SupplierPart:C6332278 from Part J7
+Removed Parameter Symbol:MC-121-L119 from Part J7
+Added Parameter Manufacturer Part Number=09.10290.01 to Part SW2
+Added Parameter Manufacturer Part Number=BM06B-SRSS-TB(LF)(SN) to Part J4
+Added Parameter Manufacturer Part Number=HC-ZH1.5-6PWT to Part J2
+Added Parameter Manufacturer Part Number=MC-121-L119 to Part J7
+Added Parameter Manufacturer Part Number=PMEG4020ER,115 to Part D10
+Added Parameter Manufacturer=EAO to Part SW2
+Added Parameter Manufacturer=Hong Cheng to Part J2
+Added Parameter Manufacturer=JST to Part J4
+Added Parameter Manufacturer=Nexperia to Part D10

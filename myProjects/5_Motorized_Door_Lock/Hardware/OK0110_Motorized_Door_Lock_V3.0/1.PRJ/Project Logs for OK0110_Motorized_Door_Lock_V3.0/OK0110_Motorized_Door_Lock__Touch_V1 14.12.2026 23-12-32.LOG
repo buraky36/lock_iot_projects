@@ -1,0 +1,6 @@
+Added Pin To Net: NetName=KEY1 Pin=HL1-1
+Added Net: Name=KEY1
+Added Pin To Net: NetName=KEY2 Pin=HL2-1
+Added Net: Name=KEY2
+Added Pin To Net: NetName=KEY3 Pin=HL3-1
+Added Net: Name=KEY3

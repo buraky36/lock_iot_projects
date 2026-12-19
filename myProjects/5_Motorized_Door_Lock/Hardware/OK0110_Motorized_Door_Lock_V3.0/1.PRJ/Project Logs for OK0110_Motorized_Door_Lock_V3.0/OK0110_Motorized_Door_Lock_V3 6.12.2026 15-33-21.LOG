@@ -1,0 +1,6 @@
+Change Component Designator: OldDesignator=U12 NewDesignator=J7
+Change Net Name : Old Net Name=NetR50_2 New Net Name=NetJ7_A5
+Change Net Name : Old Net Name=NetR51_1 New Net Name=NetJ7_B5
+Added Member To Class: ClassName=U_Power Member=Component D1 PMEG4020ER,115
+Added Member To Class: ClassName=U_Power Member=Component L1 XGL4020-102MEC
+Added Member To Class: ClassName=U_Power Member=Component L2 IHLP2525CZER100M01

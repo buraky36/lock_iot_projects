@@ -1,0 +1,42 @@
+Removed Parameter AddInBom:yes from Part U8
+Removed Parameter Alternate Manufacturer: from Part HL1
+Removed Parameter Alternate Manufacturer: from Part HL2
+Removed Parameter Alternate Manufacturer: from Part HL3
+Removed Parameter Alternate PartNumber: from Part HL1
+Removed Parameter Alternate PartNumber: from Part HL2
+Removed Parameter Alternate PartNumber: from Part HL3
+Removed Parameter Altium Migration: from Part HL1
+Removed Parameter Altium Migration: from Part HL2
+Removed Parameter Altium Migration: from Part HL3
+Removed Parameter area:* from Part HL1
+Removed Parameter area:* from Part HL2
+Removed Parameter area:* from Part HL3
+Removed Parameter ComponentLink1Description:AEO Datasheet Link from Part HL1
+Removed Parameter ComponentLink1Description:AEO Datasheet Link from Part HL2
+Removed Parameter ComponentLink1Description:AEO Datasheet Link from Part HL3
+Removed Parameter ConvertToPcb:yes from Part U8
+Removed Parameter Current - Supply:80uA from Part U8
+Removed Parameter Datasheet:https://item.szlcsc.com/datasheet/TS06/143685.html from Part U8
+Removed Parameter Dimensions: from Part HL1
+Removed Parameter Dimensions: from Part HL2
+Removed Parameter Dimensions: from Part HL3
+Removed Parameter ESD Protection Voltage:5kV from Part U8
+Removed Parameter Features:Capacitive Touch;PWM Control;Automatic sensitivity calibration;Integrated LED driver from Part U8
+Removed Parameter FootprintName:QFN-16_L3.0-W3.0-P0.50-BL-EP2.0 from Part U8
+Removed Parameter JLCPCB Part Class:Extended Part from Part U8
+Removed Parameter LCSC Part Name:6????????????????? from Part U8
+Removed Parameter ManufacturerPart:TS06 from Part U8
+Removed Parameter ModelId:70b6265379b441acae380b40a6ebf137 from Part U8
+Removed Parameter ModelName:QFN-16_L3.0-W3.0-P0.50-EP2.0 from Part U8
+Removed Parameter ModelTransform:118.8974,118.8974,0,90,0,0,0,0,0 from Part U8
+Removed Parameter Number of Channels:6 from Part U8
+Removed Parameter Operating Temperature:-20?~+75? from Part U8
+Removed Parameter Response Time (tr):- from Part U8
+Removed Parameter Standby Current:8uA from Part U8
+Removed Parameter Supplier Footprint:QFN-16-EP(3x3) from Part U8
+Removed Parameter Supplier:LCSC from Part U8
+Removed Parameter SupplierPart:C132386 from Part U8
+Removed Parameter Symbol:TS06 from Part U8
+Removed Parameter Voltage - Supply:2.5V~5V from Part U8
+Removed Parameter Whether the Lock:- from Part U8
+Added Parameter Manufacturer Part Number=TS06 to Part U8

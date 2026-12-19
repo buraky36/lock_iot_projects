@@ -1,0 +1,15 @@
+Removed Pin From Net: NetName=GND Pin=U4-10
+Removed Pin From Net: NetName=GND Pin=U4-11
+Removed Pin From Net: NetName=GND Pin=U4-12
+Removed Pin From Net: NetName=GND Pin=U4-13
+Change Component Footprint: Designator=C34 Old Footprint=CAP_0603 New Footprint=CAP_0402
+Change Component Footprint: Designator=C37 Old Footprint=CAP_0603 New Footprint=CAP_0402
+Change Component Footprint: Designator=C38 Old Footprint=CAP_0603 New Footprint=CAP_0402
+Change Component Footprint: Designator=C39 Old Footprint=CAP_0603 New Footprint=CAP_0402
+Change Component Footprint: Designator=L4 Old Footprint=RES_0603 New Footprint=RES_0402
+Change Component Footprint: Designator=L5 Old Footprint=RES_0603 New Footprint=RES_0402
+Change Component Footprint: Designator=L6 Old Footprint=RES_0603 New Footprint=RES_0402
+Change Component Footprint: Designator=L7 Old Footprint=RES_0603 New Footprint=RES_0402
+Change Component Footprint: Designator=L8 Old Footprint=RES_0603 New Footprint=RES_0402
+Change Component Footprint: Designator=L9 Old Footprint=RES_0603 New Footprint=RES_0402
+Change Component Footprint: Designator=L10 Old Footprint=RES_0603 New Footprint=RES_0402

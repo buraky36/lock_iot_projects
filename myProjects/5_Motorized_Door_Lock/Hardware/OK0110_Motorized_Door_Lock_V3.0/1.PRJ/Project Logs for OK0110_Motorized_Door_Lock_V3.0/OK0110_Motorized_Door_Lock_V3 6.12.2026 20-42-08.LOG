@@ -1,0 +1,34 @@
+Removed Pin From Net: NetName=NetQ2_3 Pin=U1-16
+Added Component: Designator=C69(CAP_0402)
+Add component (AddParameter): Name = "Manufacturer"; Value = "SAMSUNG"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer Part Number"; Value = "CL05B122KB5VPNC"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "1.2nF"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Voltage"; Value = "50V"; VariantName = "[No Variations]"
+Added Component: Designator=R69(RES_0402)
+Add component (AddParameter): Name = "Manufacturer"; Value = "ROYALOHM"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer Part Number"; Value = "TC0250D4702TCC"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "%0.5"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "47K"; VariantName = "[No Variations]"
+Added Component: Designator=R70(RES_0402)
+Add component (AddParameter): Name = "Manufacturer"; Value = "ROYALOHM"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer Part Number"; Value = "TC0225B2202TCC"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Tolerance"; Value = "%0.1"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "22K"; VariantName = "[No Variations]"
+Added Component: Designator=R71(RES_0402)
+Add component (AddParameter): Name = "Manufacturer"; Value = "ROYALOHM"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer Part Number"; Value = "CQ02WGF1003TCE"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "100K"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=C69-1
+Added Pin To Net: NetName=NetQ2_3 Pin=R69-2
+Added Pin To Net: NetName=GND Pin=R70-1
+Added Pin To Net: NetName=NetR15_2 Pin=R71-1
+Added Pin To Net: NetName=GND Pin=R71-2
+Added Pin To Net: NetName=NetC69_2 Pin=C69-2
+Added Pin To Net: NetName=NetC69_2 Pin=R69-1
+Added Pin To Net: NetName=NetC69_2 Pin=R70-2
+Added Pin To Net: NetName=NetC69_2 Pin=U1-16
+Added Net: Name=NetC69_2
+Added Member To Class: ClassName=U_Power Member=Component C69 CL05B122KB5VPNC
+Added Member To Class: ClassName=U_Power Member=Component R69 TC0250D4702TCC
+Added Member To Class: ClassName=U_Power Member=Component R70 TC0225B2202TCC
+Added Member To Class: ClassName=U_Power Member=Component R71 CQ02WGF1003TCE

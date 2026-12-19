@@ -1,0 +1,25 @@
+Removed Parameter Check_prices:https://www.snapeda.com/parts/ESP32-C6-MINI-1-N4/Espressif+Systems/view-part/?ref=eda from Part U14
+Removed Parameter MF:Espressif Systems from Part U14
+Removed Parameter MP:ESP32-C6-MINI-1-N4 from Part U14
+Removed Parameter SnapEDA_Link:https://www.snapeda.com/parts/ESP32-C6-MINI-1-N4/Espressif+Systems/view-part/?ref=snap from Part U14
+Removed Parameter Supplier 1:DIGIKEY from Part J6
+Removed Parameter Supplier 1:DIGIKEY from Part Q7
+Removed Parameter Supplier 1:DIGIKEY from Part Q8
+Removed Parameter Supplier 2:MOUSER from Part J6
+Removed Parameter Supplier 2:MOUSER from Part Q7
+Removed Parameter Supplier 2:MOUSER from Part Q8
+Removed Parameter Supplier 3:OZDISAN from Part J6
+Removed Parameter Supplier 3:OZDISAN from Part Q7
+Removed Parameter Supplier 3:OZDISAN from Part Q8
+Removed Parameter Supplier Part Number 1:L-KLS1-207-1-05-S from Part J6
+Removed Parameter Supplier Part Number 1:MMBT3904-FDITR-ND from Part Q7
+Removed Parameter Supplier Part Number 1:MMBT3904-FDITR-ND from Part Q8
+Removed Parameter Supplier Part Number 2:571-2355172-5 from Part J6
+Removed Parameter Supplier Part Number 2:621-MMBT3904-F from Part Q7
+Removed Parameter Supplier Part Number 2:621-MMBT3904-F from Part Q8
+Removed Parameter Supplier Part Number 3:* from Part J6
+Removed Parameter Supplier Part Number 3:MMBT3904LT1G from Part Q7
+Removed Parameter Supplier Part Number 3:MMBT3904LT1G from Part Q8
+Removed Parameter Tolerance:%5 from Part R56
+Added Parameter Manufacturer Part Number=ESP32-C6-MINI-1-N4 to Part U14
+Added Parameter Manufacturer=Espressif Systems to Part U14

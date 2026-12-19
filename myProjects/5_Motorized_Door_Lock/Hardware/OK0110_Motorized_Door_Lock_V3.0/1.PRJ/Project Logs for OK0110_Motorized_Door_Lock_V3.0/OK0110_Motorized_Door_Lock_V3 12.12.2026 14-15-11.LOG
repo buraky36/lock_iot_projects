@@ -1,0 +1,12 @@
+Added Component: Designator=SW2(091029001)
+Add component (AddParameter): Name = "Arrow Part Number"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Arrow Price/Stock"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Datasheet Link"; Value = "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/496/series1k2_201004.pdf"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Height"; Value = "2.5mm"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer_Name"; Value = "EAO"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer_Part_Number"; Value = "09.10290.01"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Mouser Part Number"; Value = "123-09.10290.01"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Mouser Price/Stock"; Value = "https://www.mouser.co.uk/ProductDetail/EAO/09.10290.01?qs=2pKMaj72wiH1g4B38TGGGA%3D%3D"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=+VBAT Pin=SW2-1
+Added Pin To Net: NetName=NetJ3_1 Pin=SW2-3
+Added Member To Class: ClassName=MAIN Member=Component SW2 09.10290.01

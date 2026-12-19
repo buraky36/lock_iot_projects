@@ -1,0 +1,392 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">17.12.2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">14:25:08</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc" class="file"><acronym title="C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc">C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">20</td></tr>
+</table>
+</td>
+</table><a name="IDLFB31S5TZKOEJRJUAL0K05BQRB1SZ1YQR4THO3JWWMXKUYW5WMTH"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDJGJFINVR1EDHLQT0R2FEFBLQWOQ11E0TEIEAT4F0EYE0PAH1JZBL">Clearance Constraint (Gap=0.127mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDZSD5GQ5WPUS5MTESWXLULTNL4NTQUW2ITCSEGTA5P1LHSXB2SN">Clearance Constraint (Gap=0.2mm) (InPoly),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDAN4PW0V2RMKZMVEBUD3VGQS23JT3FHIECKHM1WIARKU1U52G5WFN">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDFVYOU4DL5HB0DKUAW4SXNSVBGHQRJLD0FXD4YDM0N2QZDK4TFVNO">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDUM3STNTFNPTZKCLIB3QKPIAMEPQVMZ5DRVZJLFACELNKEEQ4V0N">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDESGROVS0U4UDLSQKKDP4STSZXEF4S0KPYVU51VKBS4P5HLH3UIHI">Width Constraint (Min=0.15mm) (Max=3mm) (Preferred=0.254mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCPNHGXRNVGSYFNZLWKM1JNJU2D0A3YCW1OVCYKNBUIWEELV4RSOC">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDGXBFUQJYRYKEE1KM2DLLSPKLMLOHUOZ1XELMYNB3BZMR4VRLEWVL">Hole Size Constraint (Min=0.3mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPLP5JIOL2FYTDPILEKTS255K5CIHCIKNVL0Z4MPGFHO4KCUEV2PH">Hole To Hole Clearance (Gap=0.127mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVKVKODIRAOMAEKPAZYX1SNFLCELZ53JDDOX5T5GDDNSGRLRVONMF">Minimum Solder Mask Sliver (Gap=0mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDH3CGZNIBN01WHYWN1OR4XLWFCI5XDIAWQI5X0XQYNP33EDXTGAJ">Silk To Solder Mask (Clearance=0mm) (IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVHOIRF1W1XDMHVASV2NAZ3XBLGQ42KLKLN0W2FKKWFTBPXCXQ1GO">Silk to Silk (Clearance=0.1mm) (All),(All)</a></td>
+<td class="column2">20</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID45NG4TG4GA4WISIMYW4A3BQLIHRBATUFAWI2GIBD5WH1ONNG2DQN">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID2SIOPTER2Z1DOAW2OIUTKYG1JHLIINHD1BT0PLL0PGV5YD4BPY5O">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">20</td>
+</tr>
+</table><br><a name="IDVHOIRF1W1XDMHVASV2NAZ3XBLGQ42KLKLN0W2FKKWFTBPXCXQ1GO"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.1mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2022.704mil|Location2.X=2027.891mil|Location1.Y=7068.176mil|Location2.Y=7073.363mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2022.704mil|Location2.X=2027.891mil|Location1.Y=7068.176mil|Location2.Y=7073.363mil|Absolute=True">Silk To Silk Clearance Constraint: (0.035mm &lt; 0.1mm) Between Text "C23" (-5.664mm,29.93mm) on Top Overlay And Text "R17" (-5.397mm,30.565mm) on Top Overlay Silk Text to Silk Clearance [0.035mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2330.015mil|Location2.X=2333.64mil|Location1.Y=7452.144mil|Location2.Y=7455.768mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2330.015mil|Location2.X=2333.64mil|Location1.Y=7452.144mil|Location2.Y=7455.768mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "C28" (2.118mm,39.748mm) on Top Overlay And Track (2.85mm,40.28mm)(3.15mm,40.28mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2698.713mil|Location2.X=2703.901mil|Location1.Y=6037.417mil|Location2.Y=6042.605mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2698.713mil|Location2.X=2703.901mil|Location1.Y=6037.417mil|Location2.Y=6042.605mil|Absolute=True">Silk To Silk Clearance Constraint: (0.012mm &lt; 0.1mm) Between Text "C37" (11.224mm,3.768mm) on Top Overlay And Track (12.1mm,4.447mm)(12.5mm,4.447mm) on Top Overlay Silk Text to Silk Clearance [0.012mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2670.289mil|Location2.X=2675.476mil|Location1.Y=7020.133mil|Location2.Y=7025.32mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2670.289mil|Location2.X=2675.476mil|Location1.Y=7020.133mil|Location2.Y=7025.32mil|Absolute=True">Silk To Silk Clearance Constraint: (0.034mm &lt; 0.1mm) Between Text "C46" (10.904mm,30.117mm) on Top Overlay And Text "R31" (11.53mm,29.326mm) on Top Overlay Silk Text to Silk Clearance [0.034mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2926.143mil|Location2.X=2933.097mil|Location1.Y=6990.857mil|Location2.Y=6997.882mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2926.143mil|Location2.X=2933.097mil|Location1.Y=6990.857mil|Location2.Y=6997.882mil|Absolute=True">Silk To Silk Clearance Constraint: (0.067mm &lt; 0.1mm) Between Text "C50" (17.958mm,28.025mm) on Top Overlay And Track (17.721mm,28.482mm)(18.039mm,28.8mm) on Top Overlay Silk Text to Silk Clearance [0.067mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2981.031mil|Location2.X=2986.218mil|Location1.Y=6986.083mil|Location2.Y=6991.27mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2981.031mil|Location2.X=2986.218mil|Location1.Y=6986.083mil|Location2.Y=6991.27mil|Absolute=True">Silk To Silk Clearance Constraint: (0.066mm &lt; 0.1mm) Between Text "C50" (17.958mm,28.025mm) on Top Overlay And Track (19.501mm,28.477mm)(19.501mm,31.398mm) on Top Overlay Silk Text to Silk Clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2981.031mil|Location2.X=2986.218mil|Location1.Y=6986.083mil|Location2.Y=6991.27mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2981.031mil|Location2.X=2986.218mil|Location1.Y=6986.083mil|Location2.Y=6991.27mil|Absolute=True">Silk To Silk Clearance Constraint: (0.066mm &lt; 0.1mm) Between Text "C50" (17.958mm,28.025mm) on Top Overlay And Track (19.501mm,28.477mm)(21.279mm,28.477mm) on Top Overlay Silk Text to Silk Clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1828.624mil|Location2.X=1832.249mil|Location1.Y=6562.168mil|Location2.Y=6565.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1828.624mil|Location2.X=1832.249mil|Location1.Y=6562.168mil|Location2.Y=6565.793mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "GND" (-8.136mm,18.548mm) on Bottom Overlay And Track (-9.984mm,14.1mm)(-9.984mm,26.1mm) on Bottom Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3233.652mil|Location2.X=3240.473mil|Location1.Y=7372.275mil|Location2.Y=7379.437mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3233.652mil|Location2.X=3240.473mil|Location1.Y=7372.275mil|Location2.Y=7379.437mil|Absolute=True">Silk To Silk Clearance Constraint: (0.069mm &lt; 0.1mm) Between Text "R11" (25.53mm,37.914mm) on Top Overlay And Track (25.903mm,38.195mm)(26.075mm,38.441mm) on Top Overlay Silk Text to Silk Clearance [0.069mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2187.659mil|Location2.X=2192.846mil|Location1.Y=6992.972mil|Location2.Y=6998.159mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2187.659mil|Location2.X=2192.846mil|Location1.Y=6992.972mil|Location2.Y=6998.159mil|Absolute=True">Silk To Silk Clearance Constraint: (0.044mm &lt; 0.1mm) Between Text "R18" (-1.366mm,29.796mm) on Top Overlay And Track (-0.65mm,28.65mm)(-0.65mm,28.95mm) on Top Overlay Silk Text to Silk Clearance [0.044mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2415.848mil|Location2.X=2421.035mil|Location1.Y=7007.107mil|Location2.Y=7012.294mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2415.848mil|Location2.X=2421.035mil|Location1.Y=7007.107mil|Location2.Y=7012.294mil|Absolute=True">Silk To Silk Clearance Constraint: (0.082mm &lt; 0.1mm) Between Text "R24" (4.249mm,29.037mm) on Top Overlay And Track (5.05mm,28.88mm)(5.35mm,28.88mm) on Top Overlay Silk Text to Silk Clearance [0.082mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2738.417mil|Location2.X=2745.409mil|Location1.Y=6898.479mil|Location2.Y=6905.47mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2738.417mil|Location2.X=2745.409mil|Location1.Y=6898.479mil|Location2.Y=6905.47mil|Absolute=True">Silk To Silk Clearance Constraint: (0.089mm &lt; 0.1mm) Between Text "R30" (13.274mm,25.612mm) on Top Overlay And Track (13.163mm,26.325mm)(13.375mm,26.537mm) on Top Overlay Silk Text to Silk Clearance [0.089mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2968.952mil|Location2.X=2975.906mil|Location1.Y=6902.502mil|Location2.Y=6909.526mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2968.952mil|Location2.X=2975.906mil|Location1.Y=6902.502mil|Location2.Y=6909.526mil|Absolute=True">Silk To Silk Clearance Constraint: (0.023mm &lt; 0.1mm) Between Text "R34" (19.108mm,25.739mm) on Top Overlay And Track (18.963mm,26.325mm)(19.175mm,26.537mm) on Top Overlay Silk Text to Silk Clearance [0.023mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3021.748mil|Location2.X=3025.372mil|Location1.Y=6880.093mil|Location2.Y=6883.718mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3021.748mil|Location2.X=3025.372mil|Location1.Y=6880.093mil|Location2.Y=6883.718mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "R34" (19.108mm,25.739mm) on Top Overlay And Track (20.42mm,25.75mm)(20.42mm,26.05mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3554.425mil|Location2.X=3558.049mil|Location1.Y=6460.014mil|Location2.Y=6463.639mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3554.425mil|Location2.X=3558.049mil|Location1.Y=6460.014mil|Location2.Y=6463.639mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "R38" (34.004mm,15.104mm) on Top Overlay And Track (33.65mm,15.08mm)(33.95mm,15.08mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3437.915mil|Location2.X=3443.102mil|Location1.Y=6412.976mil|Location2.Y=6418.163mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3437.915mil|Location2.X=3443.102mil|Location1.Y=6412.976mil|Location2.Y=6418.163mil|Absolute=True">Silk To Silk Clearance Constraint: (0.047mm &lt; 0.1mm) Between Text "R43" (30.547mm,13.928mm) on Top Overlay And Track (31.025mm,13.808mm)(31.297mm,13.681mm) on Top Overlay Silk Text to Silk Clearance [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3471.347mil|Location2.X=3478.58mil|Location1.Y=6434.837mil|Location2.Y=6441.603mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3471.347mil|Location2.X=3478.58mil|Location1.Y=6434.837mil|Location2.Y=6441.603mil|Absolute=True">Silk To Silk Clearance Constraint: (0.01mm &lt; 0.1mm) Between Text "R43" (30.547mm,13.928mm) on Top Overlay And Track (31.9mm,14.57mm)(32.1mm,14.57mm) on Top Overlay Silk Text to Silk Clearance [0.01mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2511.582mil|Location2.X=2516.769mil|Location1.Y=6930.496mil|Location2.Y=6935.683mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2511.582mil|Location2.X=2516.769mil|Location1.Y=6930.496mil|Location2.Y=6935.683mil|Absolute=True">Silk To Silk Clearance Constraint: (0.053mm &lt; 0.1mm) Between Text "R45" (7.508mm,27.798mm) on Top Overlay And Track (7.38mm,26.95mm)(7.38mm,27.25mm) on Top Overlay Silk Text to Silk Clearance [0.053mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3534.17mil|Location2.X=3539.357mil|Location1.Y=6753.396mil|Location2.Y=6758.583mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3534.17mil|Location2.X=3539.357mil|Location1.Y=6753.396mil|Location2.Y=6758.583mil|Absolute=True">Silk To Silk Clearance Constraint: (0.055mm &lt; 0.1mm) Between Text "R69" (32.784mm,23.866mm) on Top Overlay And Track (33.633mm,15.621mm)(33.633mm,24.384mm) on Top Overlay Silk Text to Silk Clearance [0.055mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1828.456mil|Location2.X=1832.081mil|Location1.Y=6626.512mil|Location2.Y=6630.137mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1828.456mil|Location2.X=1832.081mil|Location1.Y=6626.512mil|Location2.Y=6630.137mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.1mm) Between Text "TX" (-8.51mm,19.684mm) on Bottom Overlay And Track (-9.984mm,14.1mm)(-9.984mm,26.1mm) on Bottom Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

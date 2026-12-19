@@ -1,0 +1,13 @@
+Output: NC Drill Files
+Type  : NC Drill
+From  : PCB Document [OK0110_Motorized_Door_Lock_V3.0.PcbDoc]
+   Generated File[OK0110_Motorized_Door_Lock_V3.0-RoundHoles.TXT]
+   Generated File[OK0110_Motorized_Door_Lock_V3.0-SlotHoles.TXT]
+   Generated File[OK0110_Motorized_Door_Lock_V3.0.LDP]
+   Generated File[OK0110_Motorized_Door_Lock_V3.0.DRR]
+
+
+Files Generated   : 4
+Documents Printed : 0
+
+Finished Output Generation At 14:26:56 On 17.12.2026

@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: C:\Users\hp\Desktop\BARFAS\lock_iot_projects\myProjects\5_Motorized_Door_Lock\Hardware\OK0110_Motorized_Door_Lock_V3.0\3.PCB\OK0110_Motorized_Door_Lock_V3.0.PcbDoc
+LayersSetName=Top_Bot_Thru_Holes|DrillFile=ok0110_motorized_door_lock_v3.0-roundholes.txt|DrillLayers=gtl,g1,g2,gbl
+LayersSetName=Top_Bot_Slot_Holes|DrillFile=ok0110_motorized_door_lock_v3.0-slotholes.txt|DrillLayers=gtl,g1,g2,gbl
